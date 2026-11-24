@@ -1,0 +1,152 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76",
+  "files": [],
+  "subMetas": {
+    "4527a": {
+      "importer": "gltf-mesh",
+      "uuid": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@4527a",
+      "displayName": "",
+      "id": "4527a",
+      "name": "Export_P_chongwudan03.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 124
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0bc4b": {
+      "importer": "gltf-embeded-image",
+      "uuid": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@0bc4b",
+      "displayName": "",
+      "id": "0bc4b",
+      "name": "file100.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "6be73": {
+      "importer": "texture",
+      "uuid": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@6be73",
+      "displayName": "",
+      "id": "6be73",
+      "name": "file100.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@0bc4b"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "83ca2": {
+      "importer": "gltf-material",
+      "uuid": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@83ca2",
+      "displayName": "",
+      "id": "83ca2",
+      "name": "MAT_1d6ab6fd5760.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1aa1b": {
+      "importer": "gltf-scene",
+      "uuid": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@1aa1b",
+      "displayName": "",
+      "id": "1aa1b",
+      "name": "P_chongwudan03.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "file100",
+        "uri": "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@0bc4b"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@4527a"
+      ],
+      "skeletons": [],
+      "textures": [
+        "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@6be73"
+      ],
+      "materials": [
+        "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@83ca2"
+      ],
+      "scenes": [
+        "43ea9a0e-2b4d-48bb-b783-4f059f85aa76@1aa1b"
+      ]
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": false
+    }
+  }
+}

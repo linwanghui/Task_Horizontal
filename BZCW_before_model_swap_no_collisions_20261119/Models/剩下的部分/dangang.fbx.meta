@@ -1,0 +1,1508 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460",
+  "files": [],
+  "subMetas": {
+    "12871": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@12871",
+      "displayName": "",
+      "id": "12871",
+      "name": "gan1.material",
+      "userData": {
+        "gltfIndex": 41
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "18964": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@18964",
+      "displayName": "",
+      "id": "18964",
+      "name": "kuai.material",
+      "userData": {
+        "gltfIndex": 38
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "45497": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@45497",
+      "displayName": "",
+      "id": "45497",
+      "name": "dangang10.mesh",
+      "userData": {
+        "gltfIndex": 9,
+        "triangleCount": 2348
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "90050": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@90050",
+      "displayName": "",
+      "id": "90050",
+      "name": "liangabi.material",
+      "userData": {
+        "gltfIndex": 24
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "bf367": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@bf367",
+      "displayName": "",
+      "id": "bf367",
+      "name": "dangang12.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 2180
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fb862": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@fb862",
+      "displayName": "",
+      "id": "fb862",
+      "name": "dangang2.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 544
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1fe4e": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@1fe4e",
+      "displayName": "",
+      "id": "1fe4e",
+      "name": "dangang3.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 508
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ad9ff": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@ad9ff",
+      "displayName": "",
+      "id": "ad9ff",
+      "name": "dangang4.mesh",
+      "userData": {
+        "gltfIndex": 3,
+        "triangleCount": 220
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cac98": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@cac98",
+      "displayName": "",
+      "id": "cac98",
+      "name": "dangang5.mesh",
+      "userData": {
+        "gltfIndex": 4,
+        "triangleCount": 376
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "02daa": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@02daa",
+      "displayName": "",
+      "id": "02daa",
+      "name": "dangang6.mesh",
+      "userData": {
+        "gltfIndex": 5,
+        "triangleCount": 412
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cedc1": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@cedc1",
+      "displayName": "",
+      "id": "cedc1",
+      "name": "dangang7.mesh",
+      "userData": {
+        "gltfIndex": 6,
+        "triangleCount": 1548
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8690b": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@8690b",
+      "displayName": "",
+      "id": "8690b",
+      "name": "dangang8.mesh",
+      "userData": {
+        "gltfIndex": 7,
+        "triangleCount": 292
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9bf96": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@9bf96",
+      "displayName": "",
+      "id": "9bf96",
+      "name": "dangang9.mesh",
+      "userData": {
+        "gltfIndex": 8,
+        "triangleCount": 396
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f2b2a": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@f2b2a",
+      "displayName": "",
+      "id": "f2b2a",
+      "name": "dangang11.mesh",
+      "userData": {
+        "gltfIndex": 10,
+        "triangleCount": 1212
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4ca9d": {
+      "importer": "gltf-mesh",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@4ca9d",
+      "displayName": "",
+      "id": "4ca9d",
+      "name": "dangang1.mesh",
+      "userData": {
+        "gltfIndex": 11,
+        "triangleCount": 1232
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8852e": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@8852e",
+      "displayName": "",
+      "id": "8852e",
+      "name": "file14.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9a420": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@9a420",
+      "displayName": "",
+      "id": "9a420",
+      "name": "file12.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7a71f": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@7a71f",
+      "displayName": "",
+      "id": "7a71f",
+      "name": "file13.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8cbf6": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@8cbf6",
+      "displayName": "",
+      "id": "8cbf6",
+      "name": "file17.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d5851": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@d5851",
+      "displayName": "",
+      "id": "d5851",
+      "name": "file15.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "05fc7": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@05fc7",
+      "displayName": "",
+      "id": "05fc7",
+      "name": "file16.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cafc8": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@cafc8",
+      "displayName": "",
+      "id": "cafc8",
+      "name": "file19.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a59ea": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@a59ea",
+      "displayName": "",
+      "id": "a59ea",
+      "name": "file18.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cc065": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@cc065",
+      "displayName": "",
+      "id": "cc065",
+      "name": "file20.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9776f": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@9776f",
+      "displayName": "",
+      "id": "9776f",
+      "name": "file21.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7af42": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@7af42",
+      "displayName": "",
+      "id": "7af42",
+      "name": "file22.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c86f2": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@c86f2",
+      "displayName": "",
+      "id": "c86f2",
+      "name": "file24.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "03e1f": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@03e1f",
+      "displayName": "",
+      "id": "03e1f",
+      "name": "file23.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "491b8": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@491b8",
+      "displayName": "",
+      "id": "491b8",
+      "name": "file25.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "35d3f": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@35d3f",
+      "displayName": "",
+      "id": "35d3f",
+      "name": "file26.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "6b754": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@6b754",
+      "displayName": "",
+      "id": "6b754",
+      "name": "file9.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "386a4": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@386a4",
+      "displayName": "",
+      "id": "386a4",
+      "name": "file11.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a39a5": {
+      "importer": "texture",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@a39a5",
+      "displayName": "",
+      "id": "a39a5",
+      "name": "file10.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "aa0f8": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@aa0f8",
+      "displayName": "",
+      "id": "aa0f8",
+      "name": "bai.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7f50f": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@7f50f",
+      "displayName": "",
+      "id": "7f50f",
+      "name": "lan_boli.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4a69f": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@4a69f",
+      "displayName": "",
+      "id": "4a69f",
+      "name": "lan_2u.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "83b68": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@83b68",
+      "displayName": "",
+      "id": "83b68",
+      "name": "huangse.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f0942": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@f0942",
+      "displayName": "",
+      "id": "f0942",
+      "name": "shenlan.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5664d": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@5664d",
+      "displayName": "",
+      "id": "5664d",
+      "name": "lengbai.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "77a72": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@77a72",
+      "displayName": "",
+      "id": "77a72",
+      "name": "lan.material",
+      "userData": {
+        "gltfIndex": 6
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1f453": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@1f453",
+      "displayName": "",
+      "id": "1f453",
+      "name": "qianlan.material",
+      "userData": {
+        "gltfIndex": 7
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a0c7d": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@a0c7d",
+      "displayName": "",
+      "id": "a0c7d",
+      "name": "heise.material",
+      "userData": {
+        "gltfIndex": 8
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "38aae": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@38aae",
+      "displayName": "",
+      "id": "38aae",
+      "name": "chuanlan1.material",
+      "userData": {
+        "gltfIndex": 9
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "67d57": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@67d57",
+      "displayName": "",
+      "id": "67d57",
+      "name": "tianlan_wen.material",
+      "userData": {
+        "gltfIndex": 10
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0243c": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@0243c",
+      "displayName": "",
+      "id": "0243c",
+      "name": "bai_wen.material",
+      "userData": {
+        "gltfIndex": 11
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f5172": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@f5172",
+      "displayName": "",
+      "id": "f5172",
+      "name": "lan_wen.material",
+      "userData": {
+        "gltfIndex": 12
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "80f0e": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@80f0e",
+      "displayName": "",
+      "id": "80f0e",
+      "name": "danzi.material",
+      "userData": {
+        "gltfIndex": 13
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ab845": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@ab845",
+      "displayName": "",
+      "id": "ab845",
+      "name": "zi.material",
+      "userData": {
+        "gltfIndex": 14
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "aadbc": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@aadbc",
+      "displayName": "",
+      "id": "aadbc",
+      "name": "lanzi.material",
+      "userData": {
+        "gltfIndex": 15
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2f678": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@2f678",
+      "displayName": "",
+      "id": "2f678",
+      "name": "shenlan1.material",
+      "userData": {
+        "gltfIndex": 16
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9ae7": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@f9ae7",
+      "displayName": "",
+      "id": "f9ae7",
+      "name": "standardSurface3.material",
+      "userData": {
+        "gltfIndex": 17
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "097a1": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@097a1",
+      "displayName": "",
+      "id": "097a1",
+      "name": "fenhong.material",
+      "userData": {
+        "gltfIndex": 18
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1ed0a": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@1ed0a",
+      "displayName": "",
+      "id": "1ed0a",
+      "name": "blinn16.material",
+      "userData": {
+        "gltfIndex": 19
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "76f6a": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@76f6a",
+      "displayName": "",
+      "id": "76f6a",
+      "name": "jiuhong.material",
+      "userData": {
+        "gltfIndex": 20
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f020d": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@f020d",
+      "displayName": "",
+      "id": "f020d",
+      "name": "qingboli1.material",
+      "userData": {
+        "gltfIndex": 21
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e33bd": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@e33bd",
+      "displayName": "",
+      "id": "e33bd",
+      "name": "shenzong.material",
+      "userData": {
+        "gltfIndex": 22
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ccac1": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@ccac1",
+      "displayName": "",
+      "id": "ccac1",
+      "name": "zongse.material",
+      "userData": {
+        "gltfIndex": 23
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9ada2": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@9ada2",
+      "displayName": "",
+      "id": "9ada2",
+      "name": "danabvi.material",
+      "userData": {
+        "gltfIndex": 25
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b88f3": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@b88f3",
+      "displayName": "",
+      "id": "b88f3",
+      "name": "qianlan1.material",
+      "userData": {
+        "gltfIndex": 26
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "873aa": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@873aa",
+      "displayName": "",
+      "id": "873aa",
+      "name": "lianghong.material",
+      "userData": {
+        "gltfIndex": 27
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "898b0": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@898b0",
+      "displayName": "",
+      "id": "898b0",
+      "name": "heilan.material",
+      "userData": {
+        "gltfIndex": 28
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b5eb7": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@b5eb7",
+      "displayName": "",
+      "id": "b5eb7",
+      "name": "shenlan_wu.material",
+      "userData": {
+        "gltfIndex": 29
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1e4ec": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@1e4ec",
+      "displayName": "",
+      "id": "1e4ec",
+      "name": "lianglan.material",
+      "userData": {
+        "gltfIndex": 30
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "91e70": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@91e70",
+      "displayName": "",
+      "id": "91e70",
+      "name": "liangfen.material",
+      "userData": {
+        "gltfIndex": 31
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c99d6": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@c99d6",
+      "displayName": "",
+      "id": "c99d6",
+      "name": "heizi.material",
+      "userData": {
+        "gltfIndex": 32
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cb69a": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@cb69a",
+      "displayName": "",
+      "id": "cb69a",
+      "name": "shenzi.material",
+      "userData": {
+        "gltfIndex": 33
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "eeecb": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@eeecb",
+      "displayName": "",
+      "id": "eeecb",
+      "name": "lv_boli.material",
+      "userData": {
+        "gltfIndex": 34
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f59d8": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@f59d8",
+      "displayName": "",
+      "id": "f59d8",
+      "name": "shenlv.material",
+      "userData": {
+        "gltfIndex": 35
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c4ac5": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@c4ac5",
+      "displayName": "",
+      "id": "c4ac5",
+      "name": "qianlv.material",
+      "userData": {
+        "gltfIndex": 36
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5f23e": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@5f23e",
+      "displayName": "",
+      "id": "5f23e",
+      "name": "qianlv1.material",
+      "userData": {
+        "gltfIndex": 37
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "82c3f": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@82c3f",
+      "displayName": "",
+      "id": "82c3f",
+      "name": "gan2.material",
+      "userData": {
+        "gltfIndex": 39
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d2f56": {
+      "importer": "gltf-material",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@d2f56",
+      "displayName": "",
+      "id": "d2f56",
+      "name": "baisezhuzi.material",
+      "userData": {
+        "gltfIndex": 40
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "922fa": {
+      "importer": "gltf-scene",
+      "uuid": "792a08ae-105f-4aae-84d7-4216dd78e460@922fa",
+      "displayName": "",
+      "id": "922fa",
+      "name": "dangang.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "file14",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file12",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file13",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file17",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file15",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file16",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file19",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file18",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file20",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file21",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file22",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file24",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file23",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file25",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file26",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file9",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file11",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file10",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "792a08ae-105f-4aae-84d7-4216dd78e460@bf367",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@fb862",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@1fe4e",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@ad9ff",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@cac98",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@02daa",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@cedc1",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@8690b",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@9bf96",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@45497",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@f2b2a",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@4ca9d"
+      ],
+      "skeletons": [],
+      "textures": [
+        "792a08ae-105f-4aae-84d7-4216dd78e460@8852e",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@9a420",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@7a71f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@8cbf6",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@d5851",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@05fc7",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@cafc8",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@a59ea",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@cc065",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@9776f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@7af42",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@c86f2",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@03e1f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@491b8",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@35d3f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@6b754",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@386a4",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@a39a5"
+      ],
+      "materials": [
+        "792a08ae-105f-4aae-84d7-4216dd78e460@aa0f8",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@7f50f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@4a69f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@83b68",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@f0942",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@5664d",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@77a72",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@1f453",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@a0c7d",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@38aae",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@67d57",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@0243c",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@f5172",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@80f0e",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@ab845",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@aadbc",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@2f678",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@f9ae7",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@097a1",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@1ed0a",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@76f6a",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@f020d",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@e33bd",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@ccac1",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@90050",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@9ada2",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@b88f3",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@873aa",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@898b0",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@b5eb7",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@1e4ec",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@91e70",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@c99d6",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@cb69a",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@eeecb",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@f59d8",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@c4ac5",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@5f23e",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@18964",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@82c3f",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@d2f56",
+        "792a08ae-105f-4aae-84d7-4216dd78e460@12871"
+      ],
+      "scenes": [
+        "792a08ae-105f-4aae-84d7-4216dd78e460@922fa"
+      ]
+    }
+  }
+}

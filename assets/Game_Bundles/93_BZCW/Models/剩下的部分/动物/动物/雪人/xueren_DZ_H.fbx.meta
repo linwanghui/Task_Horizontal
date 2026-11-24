@@ -1,0 +1,339 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "70762": {
+      "importer": "gltf-material",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@70762",
+      "displayName": "",
+      "id": "70762",
+      "name": "blinn2.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9177b": {
+      "importer": "gltf-mesh",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@9177b",
+      "displayName": "",
+      "id": "9177b",
+      "name": "polySurface6.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 4636
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "Idle.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 24,
+        "span": {
+          "from": 1.2083333333333333,
+          "to": 2.4583332538604736
+        },
+        "events": [],
+        "speed": 1
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "6fb79": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@6fb79",
+      "displayName": "",
+      "id": "6fb79",
+      "name": "Move.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 0,
+          "to": 1.1666666666666667
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 28
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b1467": {
+      "importer": "gltf-material",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@b1467",
+      "displayName": "",
+      "id": "b1467",
+      "name": "blinn1.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "3cda4": {
+      "importer": "gltf-scene",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@3cda4",
+      "displayName": "",
+      "id": "3cda4",
+      "name": "xueren_DZ_H.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": false
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 2.4583332538604736,
+        "fps": 24,
+        "splits": [
+          {
+            "name": "Idle",
+            "from": 1.2083333333333333,
+            "to": 2.4583332538604736,
+            "wrapMode": 2,
+            "previousId": "73b7f",
+            "fps": 24,
+            "speed": 1
+          },
+          {
+            "name": "Move",
+            "from": 0,
+            "to": 1.1666666666666667,
+            "wrapMode": 2,
+            "previousId": "6fb79",
+            "fps": 24,
+            "speed": 1
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@9177b"
+      ],
+      "skeletons": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@438fe"
+      ],
+      "textures": [],
+      "materials": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@b1467",
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@70762"
+      ],
+      "scenes": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@3cda4"
+      ]
+    },
+    "materials": {
+      "d6767d35-6a35-4e9d-80cd-6fcf6886c216@b1467": {
+        "__type__": "cc.Material",
+        "_name": "blinn1",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 0.33766233921051025,
+              "y": 0.33766233921051025,
+              "z": 0.33766233921051025
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "normalMap": {
+              "__uuid__": "27adff6f-3a54-4bbc-b7ff-7f495a1ed621@6c48a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0.11657577617857154
+          }
+        ]
+      },
+      "d6767d35-6a35-4e9d-80cd-6fcf6886c216@70762": {
+        "__type__": "cc.Material",
+        "_name": "blinn2",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "normalMap": {
+              "__uuid__": "27adff6f-3a54-4bbc-b7ff-7f495a1ed621@6c48a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0
+          }
+        ]
+      }
+    }
+  }
+}

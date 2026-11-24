@@ -1,0 +1,662 @@
+[
+  {
+    "index": 0,
+    "name": "Area_01_Forest",
+    "uuid": "eea404c0-e83e-45dc-9e10-832973e43ecd",
+    "path": "Models/Prefabs/Areas/Area_01_Forest.prefab",
+    "length": 20.675140579468156,
+    "startZ": 18.62307459317831,
+    "sourceModule": "S_group4",
+    "biome": "Forest",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675140579468156
+    ]
+  },
+  {
+    "index": 1,
+    "name": "Area_02_Forest",
+    "uuid": "869e32d6-432f-4401-aed1-c98de2c199dd",
+    "path": "Models/Prefabs/Areas/Area_02_Forest.prefab",
+    "length": 20.67514057946815,
+    "startZ": 39.298214969704844,
+    "sourceModule": "S_group1",
+    "biome": "Forest",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514057946815
+    ]
+  },
+  {
+    "index": 2,
+    "name": "Area_03_Forest",
+    "uuid": "c489f6b1-4558-4e10-8b46-2509ee060a3b",
+    "path": "Models/Prefabs/Areas/Area_03_Forest.prefab",
+    "length": 20.675141420950773,
+    "startZ": 59.97335575664071,
+    "sourceModule": "S_group2",
+    "biome": "Forest",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675141420950773
+    ]
+  },
+  {
+    "index": 3,
+    "name": "Area_04_Forest",
+    "uuid": "f4e0e99c-3342-40b6-9903-a51a6800fb10",
+    "path": "Models/Prefabs/Areas/Area_04_Forest.prefab",
+    "length": 20.67514142095078,
+    "startZ": 80.64849857890634,
+    "sourceModule": "S_group3",
+    "biome": "Forest",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514142095078
+    ]
+  },
+  {
+    "index": 4,
+    "name": "Area_05_Forest",
+    "uuid": "f2b72aaf-d73e-443d-8599-35ae7e433655",
+    "path": "Models/Prefabs/Areas/Area_05_Forest.prefab",
+    "length": 20.675141420950794,
+    "startZ": 101.32363957011727,
+    "sourceModule": "S_group5",
+    "biome": "Forest",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675141420950794
+    ]
+  },
+  {
+    "index": 5,
+    "name": "Area_06_Forest",
+    "uuid": "50b67bd3-52f3-47ff-92ea-a14adfee35f7",
+    "path": "Models/Prefabs/Areas/Area_06_Forest.prefab",
+    "length": 20.67514142095078,
+    "startZ": 121.99878178203133,
+    "sourceModule": "S_group6",
+    "biome": "Forest",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514142095078
+    ]
+  },
+  {
+    "index": 6,
+    "name": "Area_07_Snow",
+    "uuid": "38f9fce9-ef4f-4106-9eb3-c0deec04d8da",
+    "path": "Models/Prefabs/Areas/Area_07_Snow.prefab",
+    "length": 20.67514057946815,
+    "startZ": 142.6739217032728,
+    "sourceModule": "S_group7",
+    "biome": "Snow",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514057946815
+    ]
+  },
+  {
+    "index": 7,
+    "name": "Area_08_Snow",
+    "uuid": "117cd6de-fa72-44c4-a515-8a2b78f96c1e",
+    "path": "Models/Prefabs/Areas/Area_08_Snow.prefab",
+    "length": 20.67514057946815,
+    "startZ": 163.34906147378058,
+    "sourceModule": "S_group8",
+    "biome": "Snow",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514057946815
+    ]
+  },
+  {
+    "index": 8,
+    "name": "Area_09_Snow",
+    "uuid": "f4dee167-9b8e-4044-9d64-40ebd910fe4c",
+    "path": "Models/Prefabs/Areas/Area_09_Snow.prefab",
+    "length": 20.67514057946815,
+    "startZ": 184.02420063393683,
+    "sourceModule": "S_group9",
+    "biome": "Snow",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514057946815
+    ]
+  },
+  {
+    "index": 9,
+    "name": "Area_10_Snow",
+    "uuid": "4af752fc-99a3-423e-98f6-160458d01797",
+    "path": "Models/Prefabs/Areas/Area_10_Snow.prefab",
+    "length": 20.675136718749997,
+    "startZ": 204.6993359375,
+    "sourceModule": "S_group10",
+    "biome": "Snow",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718749997
+    ]
+  },
+  {
+    "index": 10,
+    "name": "Area_11_Snow",
+    "uuid": "fb0df94f-2402-42b0-a316-aac6472e1b65",
+    "path": "Models/Prefabs/Areas/Area_11_Snow.prefab",
+    "length": 20.675136718750025,
+    "startZ": 225.37447265625,
+    "sourceModule": "S_group11",
+    "biome": "Snow",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718750025
+    ]
+  },
+  {
+    "index": 11,
+    "name": "Area_12_Desert",
+    "uuid": "56404c98-b8ac-4197-89b2-e60dc915cc20",
+    "path": "Models/Prefabs/Areas/Area_12_Desert.prefab",
+    "length": 20.675136718749968,
+    "startZ": 246.0496037054968,
+    "sourceModule": "S_group12",
+    "biome": "Desert",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718749968
+    ]
+  },
+  {
+    "index": 12,
+    "name": "Area_13_Desert",
+    "uuid": "c845bd87-d3d5-4958-95b3-d443fbaaf64c",
+    "path": "Models/Prefabs/Areas/Area_13_Desert.prefab",
+    "length": 20.675136718749968,
+    "startZ": 266.72474609375,
+    "sourceModule": "S_group13",
+    "biome": "Desert",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718749968
+    ]
+  },
+  {
+    "index": 13,
+    "name": "Area_14_Desert",
+    "uuid": "c436cdbf-e121-4dbd-91d1-4bff35e0deae",
+    "path": "Models/Prefabs/Areas/Area_14_Desert.prefab",
+    "length": 20.675136718750025,
+    "startZ": 287.3998828125,
+    "sourceModule": "S_group14",
+    "biome": "Desert",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718750025
+    ]
+  },
+  {
+    "index": 14,
+    "name": "Area_15_Desert",
+    "uuid": "2f04cb5d-0885-4009-9b5d-b517a900978d",
+    "path": "Models/Prefabs/Areas/Area_15_Desert.prefab",
+    "length": 20.675136718749968,
+    "startZ": 308.0750298977485,
+    "sourceModule": "S_group15",
+    "biome": "Desert",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718749968
+    ]
+  },
+  {
+    "index": 15,
+    "name": "Area_16_Desert",
+    "uuid": "67357e21-1fb9-4209-aa8e-435ab0c5d708",
+    "path": "Models/Prefabs/Areas/Area_16_Desert.prefab",
+    "length": 20.675136718750025,
+    "startZ": 328.75016661649846,
+    "sourceModule": "S_group16",
+    "biome": "Desert",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675136718750025
+    ]
+  },
+  {
+    "index": 16,
+    "name": "Area_17_Desert",
+    "uuid": "d6b3ce30-7587-48cc-bdfb-31cf20231f50",
+    "path": "Models/Prefabs/Areas/Area_17_Desert.prefab",
+    "length": 20.675156249999986,
+    "startZ": 349.4253125,
+    "sourceModule": "S_group17",
+    "biome": "Desert",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  },
+  {
+    "index": 17,
+    "name": "Area_18_Mushroom",
+    "uuid": "385462e6-8fe8-49cb-8727-3a4240dfcb8b",
+    "path": "Models/Prefabs/Areas/Area_18_Mushroom.prefab",
+    "length": 20.675156249999986,
+    "startZ": 370.1004752163483,
+    "sourceModule": "S_group18",
+    "biome": "Mushroom",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  },
+  {
+    "index": 18,
+    "name": "Area_19_Mushroom",
+    "uuid": "08ee7f32-ffcd-4c14-93de-16105297bcc2",
+    "path": "Models/Prefabs/Areas/Area_19_Mushroom.prefab",
+    "length": 20.675156250000043,
+    "startZ": 390.775625,
+    "sourceModule": "S_group19",
+    "biome": "Mushroom",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156250000043
+    ]
+  },
+  {
+    "index": 19,
+    "name": "Area_20_Mushroom",
+    "uuid": "fe314fc4-df9e-4b36-908d-0e2efa30be45",
+    "path": "Models/Prefabs/Areas/Area_20_Mushroom.prefab",
+    "length": 20.67514142095081,
+    "startZ": 411.4507814776471,
+    "sourceModule": "S_group20",
+    "biome": "Mushroom",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514142095081
+    ]
+  },
+  {
+    "index": 20,
+    "name": "Area_21_Mushroom",
+    "uuid": "887fbf33-de18-4e77-a5c2-4dc8b47462e1",
+    "path": "Models/Prefabs/Areas/Area_21_Mushroom.prefab",
+    "length": 20.675195312500023,
+    "startZ": 432.1258984375,
+    "sourceModule": "S_group21",
+    "biome": "Mushroom",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675195312500023
+    ]
+  },
+  {
+    "index": 21,
+    "name": "Area_22_Mushroom",
+    "uuid": "51db931c-bbde-41e2-8ff4-04e33cfe108f",
+    "path": "Models/Prefabs/Areas/Area_22_Mushroom.prefab",
+    "length": 20.675140579468234,
+    "startZ": 452.80105509749956,
+    "sourceModule": "S_group22",
+    "biome": "Mushroom",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675140579468234
+    ]
+  },
+  {
+    "index": 22,
+    "name": "Area_23_Mushroom",
+    "uuid": "5627b702-12f3-4b30-bf58-e1ce967661fd",
+    "path": "Models/Prefabs/Areas/Area_23_Mushroom.prefab",
+    "length": 20.67514142095081,
+    "startZ": 473.47619540377013,
+    "sourceModule": "S_group23",
+    "biome": "Mushroom",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514142095081
+    ]
+  },
+  {
+    "index": 23,
+    "name": "Area_24_Swamp",
+    "uuid": "2a1a032a-0af3-48bd-9550-cb76232bc952",
+    "path": "Models/Prefabs/Areas/Area_24_Swamp.prefab",
+    "length": 20.67514142095075,
+    "startZ": 494.15133822603576,
+    "sourceModule": "S_group24",
+    "biome": "Swamp",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514142095075
+    ]
+  },
+  {
+    "index": 24,
+    "name": "Area_25_Swamp",
+    "uuid": "3b3e0d1e-cb5b-4481-9c13-ff611da5b350",
+    "path": "Models/Prefabs/Areas/Area_25_Swamp.prefab",
+    "length": 20.675141420950922,
+    "startZ": 514.8264792172466,
+    "sourceModule": "S_group25",
+    "biome": "Swamp",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675141420950922
+    ]
+  },
+  {
+    "index": 25,
+    "name": "Area_26_Swamp",
+    "uuid": "1774cf99-cbc7-4802-a2b0-536a4eefded0",
+    "path": "Models/Prefabs/Areas/Area_26_Swamp.prefab",
+    "length": 20.67514142095081,
+    "startZ": 535.5016214291607,
+    "sourceModule": "S_group26",
+    "biome": "Swamp",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514142095081
+    ]
+  },
+  {
+    "index": 26,
+    "name": "Area_27_Swamp",
+    "uuid": "3f2b8681-be8a-40e1-b114-6a7048e8f077",
+    "path": "Models/Prefabs/Areas/Area_27_Swamp.prefab",
+    "length": 20.67514057946812,
+    "startZ": 556.1767613504022,
+    "sourceModule": "S_group27",
+    "biome": "Swamp",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.67514057946812
+    ]
+  },
+  {
+    "index": 27,
+    "name": "Area_28_Swamp",
+    "uuid": "c261371a-ed6f-4131-8cc4-8eefb15861dd",
+    "path": "Models/Prefabs/Areas/Area_28_Swamp.prefab",
+    "length": 20.675140579468234,
+    "startZ": 576.8519011209098,
+    "sourceModule": "S_group28",
+    "biome": "Swamp",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675140579468234
+    ]
+  },
+  {
+    "index": 28,
+    "name": "Area_29_Crystal",
+    "uuid": "ef9664fa-7b7a-48a2-8b47-3ac9ef691b34",
+    "path": "Models/Prefabs/Areas/Area_29_Crystal.prefab",
+    "length": 20.675156249999986,
+    "startZ": 597.52703125,
+    "sourceModule": "S_group29",
+    "biome": "Crystal",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  },
+  {
+    "index": 29,
+    "name": "Area_30_Crystal",
+    "uuid": "afa2159f-fb79-4167-be1e-d51ba45934bc",
+    "path": "Models/Prefabs/Areas/Area_30_Crystal.prefab",
+    "length": 20.675156249999986,
+    "startZ": 618.2021875,
+    "sourceModule": "S_group30",
+    "biome": "Crystal",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  },
+  {
+    "index": 30,
+    "name": "Area_31_Crystal",
+    "uuid": "5cbf9172-f199-4197-a5ec-38e4529b1f0c",
+    "path": "Models/Prefabs/Areas/Area_31_Crystal.prefab",
+    "length": 20.675156249999986,
+    "startZ": 638.8773577281851,
+    "sourceModule": "S_group31",
+    "biome": "Crystal",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  },
+  {
+    "index": 31,
+    "name": "Area_32_Crystal",
+    "uuid": "5e0e943c-19c8-4719-85fb-1de2e11c191f",
+    "path": "Models/Prefabs/Areas/Area_32_Crystal.prefab",
+    "length": 20.675156249999986,
+    "startZ": 659.5525,
+    "sourceModule": "S_group32",
+    "biome": "Crystal",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  },
+  {
+    "index": 32,
+    "name": "Area_33_Crystal",
+    "uuid": "cdca8520-dce3-4c75-b4b6-a7284f9d367c",
+    "path": "Models/Prefabs/Areas/Area_33_Crystal.prefab",
+    "length": 20.675156249999986,
+    "startZ": 680.2276614374823,
+    "sourceModule": "S_group33",
+    "biome": "Crystal",
+    "entry": [
+      0,
+      0,
+      0
+    ],
+    "exit": [
+      0,
+      0,
+      20.675156249999986
+    ]
+  }
+]

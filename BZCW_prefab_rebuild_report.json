@@ -1,0 +1,228 @@
+{
+  "beforeBytes": 563828,
+  "afterBytes": 61889,
+  "reduction": "89.0%",
+  "beforeObjects": 819,
+  "afterObjects": 221,
+  "instances": 36,
+  "reusedPrefabs": 33,
+  "results": [
+    {
+      "name": "S_qiang_lianj",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_diban",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_diban.prefab",
+      "nodes": 2,
+      "overrides": 0
+    },
+    {
+      "name": "S_luobules1",
+      "prefab": "Prefabs\\Modules\\Signs\\S_luobules1.prefab",
+      "nodes": 2,
+      "overrides": 2
+    },
+    {
+      "name": "S_pCube10",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube10.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_pCube349",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube349.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_pCube350",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube350.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_pCube352",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube352.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang_lianj1",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj1.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang_lianj2",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj2.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang_lianj3",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj3.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang_lianj4",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj4.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang_lianj5",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj5.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang_lianj6",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang_lianj6.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_qiang3",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_qiang3.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_paizi",
+      "prefab": "Prefabs\\Modules\\Signs\\S_paizi.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_luobules2",
+      "prefab": "Prefabs\\Modules\\Signs\\S_luobules2.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_polySurface96",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_polySurface96.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_pCube386",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube386.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_pCube387",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube387.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_pCube388",
+      "prefab": "Prefabs\\Modules\\TerrainParts\\S_pCube388.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_langan",
+      "prefab": "Prefabs\\Modules\\Fences\\S_langan.prefab",
+      "nodes": 38,
+      "overrides": 1
+    },
+    {
+      "name": "S_langan1",
+      "prefab": "Prefabs\\Modules\\Fences\\S_langan1.prefab",
+      "nodes": 38,
+      "overrides": 1
+    },
+    {
+      "name": "S_langan2",
+      "prefab": "Prefabs\\Modules\\Fences\\S_langan2.prefab",
+      "nodes": 37,
+      "overrides": 1
+    },
+    {
+      "name": "S_langan3",
+      "prefab": "Prefabs\\Modules\\Fences\\S_langan3.prefab",
+      "nodes": 37,
+      "overrides": 1
+    },
+    {
+      "name": "S_paizi1",
+      "prefab": "Prefabs\\Modules\\Signs\\S_paizi1.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_paizi2",
+      "prefab": "Prefabs\\Modules\\Signs\\S_paizi2.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "S_paizi3",
+      "prefab": "Prefabs\\Modules\\Signs\\S_paizi3.prefab",
+      "nodes": 2,
+      "overrides": 1
+    },
+    {
+      "name": "Event_Portal",
+      "prefab": "Prefabs\\Facilities\\Event_Portal.prefab",
+      "nodes": 7,
+      "overrides": 1
+    },
+    {
+      "name": "Shop_Cart",
+      "prefab": "Prefabs\\Facilities\\Shop_Cart.prefab",
+      "nodes": 12,
+      "overrides": 1
+    },
+    {
+      "name": "P_shu5",
+      "prefab": "Prefabs\\Modules\\Trees\\P_shu5.prefab",
+      "nodes": 2,
+      "overrides": 4
+    },
+    {
+      "name": "P_shu5",
+      "prefab": "Prefabs\\Modules\\Trees\\P_shu5.prefab",
+      "nodes": 2,
+      "overrides": 4
+    },
+    {
+      "name": "P_shu",
+      "prefab": "Prefabs\\Modules\\Trees\\P_shu.prefab",
+      "nodes": 2,
+      "overrides": 4
+    },
+    {
+      "name": "P_shu",
+      "prefab": "Prefabs\\Modules\\Trees\\P_shu.prefab",
+      "nodes": 2,
+      "overrides": 4
+    },
+    {
+      "name": "P_shu6",
+      "prefab": "Prefabs\\Modules\\Trees\\P_shu6.prefab",
+      "nodes": 2,
+      "overrides": 4
+    },
+    {
+      "name": "P_shu",
+      "prefab": "Prefabs\\Modules\\Trees\\P_shu.prefab",
+      "nodes": 2,
+      "overrides": 4
+    }
+  ],
+  "backup": "D:\\CocosCreator\\Task_Horizontal\\BZCW_Game_verified_before_rebuild_20261119.scene"
+}

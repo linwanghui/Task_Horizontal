@@ -1,0 +1,339 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "70762": {
+      "importer": "gltf-material",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@70762",
+      "displayName": "",
+      "id": "70762",
+      "name": "blinn2.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ac3a6": {
+      "importer": "gltf-mesh",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@ac3a6",
+      "displayName": "",
+      "id": "ac3a6",
+      "name": "xingxing.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 708
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "Walk.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 24,
+        "span": {
+          "from": 0,
+          "to": 0.8333333333333334
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "c2696": {
+      "importer": "gltf-animation",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@c2696",
+      "displayName": "",
+      "id": "c2696",
+      "name": "Idle.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 0.875,
+          "to": 1.7083333730697632
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 21
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "43c71": {
+      "importer": "gltf-embeded-image",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@43c71",
+      "displayName": "",
+      "id": "43c71",
+      "name": "file1.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "adacb": {
+      "importer": "gltf-embeded-image",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@adacb",
+      "displayName": "",
+      "id": "adacb",
+      "name": "file2.image",
+      "userData": {
+        "gltfIndex": 1,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "d20e9": {
+      "importer": "texture",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@d20e9",
+      "displayName": "",
+      "id": "d20e9",
+      "name": "file1.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "82dfe159-3711-4c00-ad12-71d043501a0d@43c71"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e873a": {
+      "importer": "texture",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@e873a",
+      "displayName": "",
+      "id": "e873a",
+      "name": "file2.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "82dfe159-3711-4c00-ad12-71d043501a0d@adacb"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b1467": {
+      "importer": "gltf-material",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@b1467",
+      "displayName": "",
+      "id": "b1467",
+      "name": "blinn1.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cd5f3": {
+      "importer": "gltf-material",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@cd5f3",
+      "displayName": "",
+      "id": "cd5f3",
+      "name": "blinn3.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "001d6": {
+      "importer": "gltf-material",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@001d6",
+      "displayName": "",
+      "id": "001d6",
+      "name": "ys_hei.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ad4bc": {
+      "importer": "gltf-scene",
+      "uuid": "82dfe159-3711-4c00-ad12-71d043501a0d@ad4bc",
+      "displayName": "",
+      "id": "ad4bc",
+      "name": "xingxing.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "file1",
+        "uri": "82dfe159-3711-4c00-ad12-71d043501a0d@43c71"
+      },
+      {
+        "name": "file2",
+        "uri": "82dfe159-3711-4c00-ad12-71d043501a0d@adacb"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 1.7083333730697632,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Walk",
+            "from": 0,
+            "to": 0.8333333333333334,
+            "wrapMode": 2,
+            "previousId": "73b7f",
+            "fps": 24
+          },
+          {
+            "name": "Idle",
+            "from": 0.875,
+            "to": 1.7083333730697632,
+            "wrapMode": 2,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "c2696"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "82dfe159-3711-4c00-ad12-71d043501a0d@ac3a6"
+      ],
+      "skeletons": [
+        "82dfe159-3711-4c00-ad12-71d043501a0d@438fe"
+      ],
+      "textures": [
+        "82dfe159-3711-4c00-ad12-71d043501a0d@d20e9",
+        "82dfe159-3711-4c00-ad12-71d043501a0d@e873a"
+      ],
+      "materials": [
+        "82dfe159-3711-4c00-ad12-71d043501a0d@b1467",
+        "82dfe159-3711-4c00-ad12-71d043501a0d@70762",
+        "82dfe159-3711-4c00-ad12-71d043501a0d@cd5f3",
+        "82dfe159-3711-4c00-ad12-71d043501a0d@001d6"
+      ],
+      "scenes": [
+        "82dfe159-3711-4c00-ad12-71d043501a0d@ad4bc"
+      ]
+    }
+  }
+}

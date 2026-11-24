@@ -1,0 +1,10 @@
+{
+  "files": 331,
+  "removed": 3111,
+  "types": {
+    "cc.BoxCollider": 1297,
+    "cc.RigidBody": 1,
+    "cc.CapsuleCollider": 382,
+    "cc.MeshCollider": 1431
+  }
+}

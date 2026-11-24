@@ -1,0 +1,42 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "b2ac7ee8-48de-4e00-97e1-69c38adc0e18",
+  "files": [
+    ".jpg",
+    ".json"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "b2ac7ee8-48de-4e00-97e1-69c38adc0e18@6c48a",
+      "displayName": "T_10474de7f514_C",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 8,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "b2ac7ee8-48de-4e00-97e1-69c38adc0e18",
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "texture",
+    "hasAlpha": false,
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "b2ac7ee8-48de-4e00-97e1-69c38adc0e18@6c48a"
+  }
+}

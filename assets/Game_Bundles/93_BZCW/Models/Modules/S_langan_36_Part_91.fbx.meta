@@ -1,0 +1,271 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876",
+  "files": [],
+  "subMetas": {
+    "8047b": {
+      "importer": "gltf-mesh",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@8047b",
+      "displayName": "",
+      "id": "8047b",
+      "name": "Export_S_langan_36_Part_91.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 48
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ec289": {
+      "importer": "gltf-embeded-image",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@ec289",
+      "displayName": "",
+      "id": "ec289",
+      "name": "file83.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "6010a": {
+      "importer": "gltf-embeded-image",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@6010a",
+      "displayName": "",
+      "id": "6010a",
+      "name": "file84.image",
+      "userData": {
+        "gltfIndex": 1,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1363a": {
+      "importer": "texture",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@1363a",
+      "displayName": "",
+      "id": "1363a",
+      "name": "file83.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "e33e207d-5f81-48fe-adf9-7aff10d7a876@ec289"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ea957": {
+      "importer": "texture",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@ea957",
+      "displayName": "",
+      "id": "ea957",
+      "name": "file84.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "e33e207d-5f81-48fe-adf9-7aff10d7a876@6010a"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8804b": {
+      "importer": "gltf-material",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@8804b",
+      "displayName": "",
+      "id": "8804b",
+      "name": "MAT_bb08c5df61c4.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0d443": {
+      "importer": "gltf-scene",
+      "uuid": "e33e207d-5f81-48fe-adf9-7aff10d7a876@0d443",
+      "displayName": "",
+      "id": "0d443",
+      "name": "S_langan_36_Part_91.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "file83",
+        "uri": "e33e207d-5f81-48fe-adf9-7aff10d7a876@ec289"
+      },
+      {
+        "name": "file84",
+        "uri": "e33e207d-5f81-48fe-adf9-7aff10d7a876@6010a"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "e33e207d-5f81-48fe-adf9-7aff10d7a876@8047b"
+      ],
+      "skeletons": [],
+      "textures": [
+        "e33e207d-5f81-48fe-adf9-7aff10d7a876@1363a",
+        "e33e207d-5f81-48fe-adf9-7aff10d7a876@ea957"
+      ],
+      "materials": [
+        "e33e207d-5f81-48fe-adf9-7aff10d7a876@8804b"
+      ],
+      "scenes": [
+        "e33e207d-5f81-48fe-adf9-7aff10d7a876@0d443"
+      ]
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": false
+    },
+    "materials": {
+      "e33e207d-5f81-48fe-adf9-7aff10d7a876@8804b": {
+        "__type__": "cc.Material",
+        "_name": "MAT_bb08c5df61c4",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_ALBEDO_MAP": true,
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 0.800000011920929,
+              "y": 0.800000011920929,
+              "z": 0.800000011920929
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "mainTexture": {
+              "__uuid__": "e33e207d-5f81-48fe-adf9-7aff10d7a876@1363a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "normalMap": {
+              "__uuid__": "e33e207d-5f81-48fe-adf9-7aff10d7a876@ea957",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "roughness": 0.49053239340541605,
+            "specularIntensity": 0.5113978188848795
+          }
+        ]
+      }
+    }
+  }
+}

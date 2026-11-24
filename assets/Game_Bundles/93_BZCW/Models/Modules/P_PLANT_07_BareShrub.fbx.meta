@@ -1,0 +1,162 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "0d6545ee-f262-4002-956e-c5ee7de0f2eb",
+  "files": [],
+  "subMetas": {
+    "49eee": {
+      "importer": "gltf-mesh",
+      "uuid": "0d6545ee-f262-4002-956e-c5ee7de0f2eb@49eee",
+      "displayName": "",
+      "id": "49eee",
+      "name": "Export_P_PLANT_07_BareShrub.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 464
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "33d49": {
+      "importer": "gltf-material",
+      "uuid": "0d6545ee-f262-4002-956e-c5ee7de0f2eb@33d49",
+      "displayName": "",
+      "id": "33d49",
+      "name": "MAT_81a75575d748.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1d307": {
+      "importer": "gltf-scene",
+      "uuid": "0d6545ee-f262-4002-956e-c5ee7de0f2eb@1d307",
+      "displayName": "",
+      "id": "1d307",
+      "name": "P_PLANT_07_BareShrub.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "0d6545ee-f262-4002-956e-c5ee7de0f2eb@49eee"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "0d6545ee-f262-4002-956e-c5ee7de0f2eb@33d49"
+      ],
+      "scenes": [
+        "0d6545ee-f262-4002-956e-c5ee7de0f2eb@1d307"
+      ]
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": false
+    },
+    "materials": {
+      "0d6545ee-f262-4002-956e-c5ee7de0f2eb@33d49": {
+        "__type__": "cc.Material",
+        "_name": "MAT_81a75575d748",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {}
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 91,
+              "g": 77,
+              "b": 66,
+              "a": 255
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "roughness": 0.7071067811865476,
+            "specularIntensity": 0.02201299491933654
+          }
+        ]
+      }
+    }
+  }
+}

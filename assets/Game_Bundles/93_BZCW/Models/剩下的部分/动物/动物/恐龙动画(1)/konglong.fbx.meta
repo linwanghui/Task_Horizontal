@@ -1,0 +1,559 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "30161": {
+      "importer": "gltf-material",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@30161",
+      "displayName": "",
+      "id": "30161",
+      "name": "ys_01.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "50244": {
+      "importer": "gltf-material",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@50244",
+      "displayName": "",
+      "id": "50244",
+      "name": "ys_02.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "57146": {
+      "importer": "gltf-animation",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@57146",
+      "displayName": "",
+      "id": "57146",
+      "name": "Move.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 0.875,
+          "to": 1.7083333333333333
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "03956": {
+      "importer": "gltf-mesh",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@03956",
+      "displayName": "",
+      "id": "03956",
+      "name": "konglong01.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 832
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "Idle.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 24,
+        "span": {
+          "from": 0,
+          "to": 0.8333333333333334
+        },
+        "events": [],
+        "speed": 1
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 33
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e873a": {
+      "importer": "texture",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@e873a",
+      "displayName": "",
+      "id": "e873a",
+      "name": "file2.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d20e9": {
+      "importer": "texture",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@d20e9",
+      "displayName": "",
+      "id": "d20e9",
+      "name": "file1.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "225ed": {
+      "importer": "gltf-material",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@225ed",
+      "displayName": "",
+      "id": "225ed",
+      "name": "ys_bai.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "001d6": {
+      "importer": "gltf-material",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@001d6",
+      "displayName": "",
+      "id": "001d6",
+      "name": "ys_hei.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "752a8": {
+      "importer": "gltf-scene",
+      "uuid": "b8a10567-9196-42fc-b821-66ae5dfe0433@752a8",
+      "displayName": "",
+      "id": "752a8",
+      "name": "konglong.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "file2",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      },
+      {
+        "name": "file1",
+        "uri": "db://assets/Game_Bundles/93_BZCW/Models/剩下的部分/动物/动物/恐龙动画(1)/tex/fangkuai.jpg"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": false
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 1.7083333730697632,
+        "fps": 24,
+        "splits": [
+          {
+            "name": "Idle",
+            "from": 0,
+            "to": 0.8333333333333334,
+            "wrapMode": 2,
+            "previousId": "73b7f",
+            "fps": 24,
+            "speed": 1
+          },
+          {
+            "name": "Move",
+            "from": 0.875,
+            "to": 1.7083333333333333,
+            "wrapMode": 2,
+            "previousId": "57146",
+            "fps": 24,
+            "speed": 1
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@03956"
+      ],
+      "skeletons": [
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@438fe"
+      ],
+      "textures": [
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@e873a",
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@d20e9"
+      ],
+      "materials": [
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@225ed",
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@001d6",
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@50244",
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@30161"
+      ],
+      "scenes": [
+        "b8a10567-9196-42fc-b821-66ae5dfe0433@752a8"
+      ]
+    },
+    "materials": {
+      "b8a10567-9196-42fc-b821-66ae5dfe0433@225ed": {
+        "__type__": "cc.Material",
+        "_name": "ys_bai",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 247,
+              "g": 247,
+              "b": 247,
+              "a": 255
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "normalMap": {
+              "__uuid__": "27adff6f-3a54-4bbc-b7ff-7f495a1ed621@6c48a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0
+          }
+        ]
+      },
+      "b8a10567-9196-42fc-b821-66ae5dfe0433@001d6": {
+        "__type__": "cc.Material",
+        "_name": "ys_hei",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 3,
+              "g": 3,
+              "b": 3,
+              "a": 255
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "normalMap": {
+              "__uuid__": "27adff6f-3a54-4bbc-b7ff-7f495a1ed621@6c48a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0
+          }
+        ]
+      },
+      "b8a10567-9196-42fc-b821-66ae5dfe0433@50244": {
+        "__type__": "cc.Material",
+        "_name": "ys_02",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 81,
+              "g": 94,
+              "b": 153,
+              "a": 255
+            },
+            "normalMap": {
+              "__uuid__": "27adff6f-3a54-4bbc-b7ff-7f495a1ed621@6c48a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0
+          }
+        ]
+      },
+      "b8a10567-9196-42fc-b821-66ae5dfe0433@30161": {
+        "__type__": "cc.Material",
+        "_name": "ys_01",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_NORMAL_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 121,
+              "g": 127,
+              "b": 192,
+              "a": 255
+            },
+            "normalMap": {
+              "__uuid__": "27adff6f-3a54-4bbc-b7ff-7f495a1ed621@6c48a",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0
+          }
+        ]
+      }
+    }
+  }
+}

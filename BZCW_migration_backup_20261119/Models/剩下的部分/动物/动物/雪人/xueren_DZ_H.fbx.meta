@@ -1,0 +1,306 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "70762": {
+      "importer": "gltf-material",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@70762",
+      "displayName": "",
+      "id": "70762",
+      "name": "blinn2.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9177b": {
+      "importer": "gltf-mesh",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@9177b",
+      "displayName": "",
+      "id": "9177b",
+      "name": "polySurface6.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 4636
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "Walk.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 24,
+        "span": {
+          "from": 0,
+          "to": 1.1666666666666667
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "6fb79": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@6fb79",
+      "displayName": "",
+      "id": "6fb79",
+      "name": "Lie.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 1.2083333333333333,
+          "to": 1.2083333333333333
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "400b1": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@400b1",
+      "displayName": "",
+      "id": "400b1",
+      "name": "StandUp.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 0,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 1.2083333333333333,
+          "to": 2.375
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "48d59": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@48d59",
+      "displayName": "",
+      "id": "48d59",
+      "name": "LieDown.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 36,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 1.2083333333333333,
+          "to": 2.375
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "2cd1c": {
+      "importer": "gltf-animation",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@2cd1c",
+      "displayName": "",
+      "id": "2cd1c",
+      "name": "Attack.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 0,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 2.4166666666666665,
+          "to": 3.3333332538604736
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 28
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b1467": {
+      "importer": "gltf-material",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@b1467",
+      "displayName": "",
+      "id": "b1467",
+      "name": "blinn1.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "3cda4": {
+      "importer": "gltf-scene",
+      "uuid": "d6767d35-6a35-4e9d-80cd-6fcf6886c216@3cda4",
+      "displayName": "",
+      "id": "3cda4",
+      "name": "xueren_DZ_H.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 3.3333332538604736,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Walk",
+            "from": 0,
+            "to": 1.1666666666666667,
+            "wrapMode": 2,
+            "previousId": "73b7f",
+            "fps": 24
+          },
+          {
+            "name": "Lie",
+            "from": 1.2083333333333333,
+            "to": 1.2083333333333333,
+            "wrapMode": 2,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "6fb79"
+          },
+          {
+            "name": "StandUp",
+            "from": 1.2083333333333333,
+            "to": 2.375,
+            "wrapMode": 0,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "400b1"
+          },
+          {
+            "name": "LieDown",
+            "from": 1.2083333333333333,
+            "to": 2.375,
+            "wrapMode": 36,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "48d59"
+          },
+          {
+            "name": "Attack",
+            "from": 2.4166666666666665,
+            "to": 3.3333332538604736,
+            "wrapMode": 0,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "2cd1c"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@9177b"
+      ],
+      "skeletons": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@438fe"
+      ],
+      "textures": [],
+      "materials": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@b1467",
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@70762"
+      ],
+      "scenes": [
+        "d6767d35-6a35-4e9d-80cd-6fcf6886c216@3cda4"
+      ]
+    }
+  }
+}

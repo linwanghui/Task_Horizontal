@@ -1,0 +1,333 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b",
+  "files": [],
+  "subMetas": {
+    "66350": {
+      "importer": "gltf-material",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@66350",
+      "displayName": "",
+      "id": "66350",
+      "name": "MAT_1c54388bbd0e.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9a4f9": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@9a4f9",
+      "displayName": "",
+      "id": "9a4f9",
+      "name": "xian2.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "157b0": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@157b0",
+      "displayName": "",
+      "id": "157b0",
+      "name": "xian1.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e71a9": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@e71a9",
+      "displayName": "",
+      "id": "e71a9",
+      "name": "xian4.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "18ecd": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@18ecd",
+      "displayName": "",
+      "id": "18ecd",
+      "name": "xian5.mesh",
+      "userData": {
+        "gltfIndex": 3,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a014b": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@a014b",
+      "displayName": "",
+      "id": "a014b",
+      "name": "xian6.mesh",
+      "userData": {
+        "gltfIndex": 4,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "24f8a": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@24f8a",
+      "displayName": "",
+      "id": "24f8a",
+      "name": "xian7.mesh",
+      "userData": {
+        "gltfIndex": 5,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0aad3": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@0aad3",
+      "displayName": "",
+      "id": "0aad3",
+      "name": "xian8.mesh",
+      "userData": {
+        "gltfIndex": 6,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b5ac4": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@b5ac4",
+      "displayName": "",
+      "id": "b5ac4",
+      "name": "xian9.mesh",
+      "userData": {
+        "gltfIndex": 7,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e7a97": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@e7a97",
+      "displayName": "",
+      "id": "e7a97",
+      "name": "xian10.mesh",
+      "userData": {
+        "gltfIndex": 8,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d3189": {
+      "importer": "gltf-mesh",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@d3189",
+      "displayName": "",
+      "id": "d3189",
+      "name": "xian11.mesh",
+      "userData": {
+        "gltfIndex": 9,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ce0c9": {
+      "importer": "gltf-scene",
+      "uuid": "b899ab60-77f3-4adb-a921-3efbac25f88b@ce0c9",
+      "displayName": "",
+      "id": "ce0c9",
+      "name": "S_xian3.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@9a4f9",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@157b0",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@e71a9",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@18ecd",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@a014b",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@24f8a",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@0aad3",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@b5ac4",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@e7a97",
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@d3189"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@66350"
+      ],
+      "scenes": [
+        "b899ab60-77f3-4adb-a921-3efbac25f88b@ce0c9"
+      ]
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": false
+    },
+    "materials": {
+      "b899ab60-77f3-4adb-a921-3efbac25f88b@66350": {
+        "__type__": "cc.Material",
+        "_name": "MAT_1c54388bbd0e",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {}
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 0.800000011920929,
+              "y": 0.800000011920929,
+              "z": 0.800000011920929
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "roughness": 0.49053239340541605,
+            "specularIntensity": 0.5113978188848795
+          }
+        ]
+      }
+    }
+  }
+}

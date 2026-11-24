@@ -1,0 +1,5 @@
+const {chromium}=require('C:/Users/Administrator/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'C:/Users/Administrator/AppData/Local/Google/Chrome/Bin/chrome.exe',headless:true});const p=await b.newPage({viewport:{width:1280,height:720}});await p.goto('http://localhost:7458/');await p.waitForFunction(()=>window.cc?.director.getScene()?.getChildByName('BZCW_Player'),{},{timeout:60000});console.log(JSON.stringify(await p.evaluate(()=>{const s=cc.director.getScene(),r=s.getComponentsInChildren('cc.MeshRenderer'),l=s.getComponentsInChildren('cc.DirectionalLight')[0];return {roots:s.children.map(n=>n.name),renderers:r.length,casters:r.filter(r=>r.shadowCastingMode).length,player:s.getChildByName('BZCW_Player')?.getComponentsInChildren('cc.SkinnedMeshRenderer').map(r=>({name:r.node.name,cast:r.shadowCastingMode})),light:{pcf:l?.shadowPcf,engine:l?.light?.shadowPcf},macros:cc.director.root.pipeline.macros,gpu:cc.director.root.device.renderer,canvas:[cc.game.canvas.width,cc.game.canvas.height]}}),null,2));await b.close()})();
+
+
+

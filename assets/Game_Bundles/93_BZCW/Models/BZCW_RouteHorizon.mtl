@@ -1,0 +1,14 @@
+{
+  "__type__": "cc.Material",
+  "_name": "BZCW_RouteHorizon",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "c7b96c73-ebe8-40eb-82be-a958f600251a",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [{}],
+  "_states": [{}],
+  "_props": [{}]
+}

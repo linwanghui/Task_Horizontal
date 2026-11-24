@@ -1,0 +1,1 @@
+const fs=require('fs'),call=require('./bzcw-api.cjs');(async()=>{console.log(JSON.stringify(await call('execute_editor_script',{code:fs.readFileSync('../bzcw-create-player.editor.js','utf8'),timeoutMs:15000}),null,2));console.log(await call('scene_manage',{action:'save'}));console.log(await call('debug_validate_scene',{}));})();

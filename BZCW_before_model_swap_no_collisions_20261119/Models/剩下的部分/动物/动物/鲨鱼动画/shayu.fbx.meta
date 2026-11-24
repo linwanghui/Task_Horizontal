@@ -1,0 +1,438 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "57146": {
+      "importer": "gltf-animation",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@57146",
+      "displayName": "",
+      "id": "57146",
+      "name": "Walk.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 0.5416666666666666,
+          "to": 1.125
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "70762": {
+      "importer": "gltf-material",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@70762",
+      "displayName": "",
+      "id": "70762",
+      "name": "blinn2.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "db573": {
+      "importer": "gltf-mesh",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@db573",
+      "displayName": "",
+      "id": "db573",
+      "name": "polySurface2.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1638
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "73b7f": {
+      "importer": "gltf-animation",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@73b7f",
+      "displayName": "",
+      "id": "73b7f",
+      "name": "Lie.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 24,
+        "span": {
+          "from": 1.1666666666666667,
+          "to": 2
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "2cd1c": {
+      "importer": "gltf-animation",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@2cd1c",
+      "displayName": "",
+      "id": "2cd1c",
+      "name": "Attack.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 0,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 0,
+          "to": 0.5
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "400b1": {
+      "importer": "gltf-animation",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@400b1",
+      "displayName": "",
+      "id": "400b1",
+      "name": "StandUp.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 0,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 1.1666666666666667,
+          "to": 2
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "48d59": {
+      "importer": "gltf-animation",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@48d59",
+      "displayName": "",
+      "id": "48d59",
+      "name": "LieDown.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 36,
+        "speed": 1,
+        "sample": 24,
+        "span": {
+          "from": 1.1666666666666667,
+          "to": 2
+        },
+        "events": []
+      },
+      "ver": "1.0.17",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 12
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "43c71": {
+      "importer": "gltf-embeded-image",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@43c71",
+      "displayName": "",
+      "id": "43c71",
+      "name": "file1.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "adacb": {
+      "importer": "gltf-embeded-image",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@adacb",
+      "displayName": "",
+      "id": "adacb",
+      "name": "file2.image",
+      "userData": {
+        "gltfIndex": 1,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": true,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "d20e9": {
+      "importer": "texture",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@d20e9",
+      "displayName": "",
+      "id": "d20e9",
+      "name": "file1.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "15ae486a-ab3e-48c0-9bec-889771c428fa@43c71"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e873a": {
+      "importer": "texture",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@e873a",
+      "displayName": "",
+      "id": "e873a",
+      "name": "file2.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "15ae486a-ab3e-48c0-9bec-889771c428fa@adacb"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b1467": {
+      "importer": "gltf-material",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@b1467",
+      "displayName": "",
+      "id": "b1467",
+      "name": "blinn1.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4b03e": {
+      "importer": "gltf-material",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@4b03e",
+      "displayName": "",
+      "id": "4b03e",
+      "name": "hei.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "aa0f8": {
+      "importer": "gltf-material",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@aa0f8",
+      "displayName": "",
+      "id": "aa0f8",
+      "name": "bai.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dc5d7": {
+      "importer": "gltf-scene",
+      "uuid": "15ae486a-ab3e-48c0-9bec-889771c428fa@dc5d7",
+      "displayName": "",
+      "id": "dc5d7",
+      "name": "shayu.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "file1",
+        "uri": "15ae486a-ab3e-48c0-9bec-889771c428fa@43c71"
+      },
+      {
+        "name": "file2",
+        "uri": "15ae486a-ab3e-48c0-9bec-889771c428fa@adacb"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Take 001",
+        "duration": 2,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Lie",
+            "from": 1.1666666666666667,
+            "to": 2,
+            "wrapMode": 2,
+            "previousId": "73b7f",
+            "fps": 24
+          },
+          {
+            "name": "Attack",
+            "from": 0,
+            "to": 0.5,
+            "wrapMode": 0,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "2cd1c"
+          },
+          {
+            "name": "Walk",
+            "from": 0.5416666666666666,
+            "to": 1.125,
+            "wrapMode": 2,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "57146"
+          },
+          {
+            "name": "StandUp",
+            "from": 1.1666666666666667,
+            "to": 2,
+            "wrapMode": 0,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "400b1"
+          },
+          {
+            "name": "LieDown",
+            "from": 1.1666666666666667,
+            "to": 2,
+            "wrapMode": 36,
+            "speed": 1,
+            "fps": 24,
+            "previousId": "48d59"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@db573"
+      ],
+      "skeletons": [
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@438fe"
+      ],
+      "textures": [
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@d20e9",
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@e873a"
+      ],
+      "materials": [
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@b1467",
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@70762",
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@4b03e",
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@aa0f8"
+      ],
+      "scenes": [
+        "15ae486a-ab3e-48c0-9bec-889771c428fa@dc5d7"
+      ]
+    }
+  }
+}

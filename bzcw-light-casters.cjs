@@ -1,0 +1,1 @@
+const fs=require('fs');const path='Game_Bundles/93_BZCW/BZCW_Game.scene';let text=fs.readFileSync(path,'utf8');const data=JSON.parse(text);for(const r of data)if(r.__type__==='cc.SkinnedMeshRenderer')console.log({node:data[r.node.__id__]._name,cast:r._shadowCastingMode});

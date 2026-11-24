@@ -1,0 +1,218 @@
+{
+  "ver": "2.3.13",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "b31d4bc4-cef8-44e7-b48c-6c107df6d179",
+  "files": [],
+  "subMetas": {
+    "6510d": {
+      "importer": "gltf-mesh",
+      "uuid": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@6510d",
+      "displayName": "",
+      "id": "6510d",
+      "name": "Export_P_hua01_90.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 56
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ccecd": {
+      "importer": "gltf-embeded-image",
+      "uuid": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@ccecd",
+      "displayName": "",
+      "id": "ccecd",
+      "name": "Atlas_model_1.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b1ace": {
+      "importer": "texture",
+      "uuid": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@b1ace",
+      "displayName": "",
+      "id": "b1ace",
+      "name": "Atlas_model_1.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@ccecd"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "69ecb": {
+      "importer": "gltf-material",
+      "uuid": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@69ecb",
+      "displayName": "",
+      "id": "69ecb",
+      "name": "MAT_ff0b39b020a3.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f3a2b": {
+      "importer": "gltf-scene",
+      "uuid": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@f3a2b",
+      "displayName": "",
+      "id": "f3a2b",
+      "name": "P_hua01_90.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "Atlas_model_1",
+        "uri": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@ccecd"
+      }
+    ],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "b31d4bc4-cef8-44e7-b48c-6c107df6d179@6510d"
+      ],
+      "skeletons": [],
+      "textures": [
+        "b31d4bc4-cef8-44e7-b48c-6c107df6d179@b1ace"
+      ],
+      "materials": [
+        "b31d4bc4-cef8-44e7-b48c-6c107df6d179@69ecb"
+      ],
+      "scenes": [
+        "b31d4bc4-cef8-44e7-b48c-6c107df6d179@f3a2b"
+      ]
+    },
+    "meshCompress": {
+      "enable": true,
+      "encode": true,
+      "compress": true,
+      "quantize": false
+    },
+    "materials": {
+      "b31d4bc4-cef8-44e7-b48c-6c107df6d179@69ecb": {
+        "__type__": "cc.Material",
+        "_name": "MAT_ff0b39b020a3",
+        "_objFlags": 0,
+        "__editorExtras__": {},
+        "_native": "",
+        "_effectAsset": {
+          "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+          "__expectedType__": "cc.EffectAsset"
+        },
+        "_techIdx": 0,
+        "_defines": [
+          {
+            "USE_ALBEDO_MAP": true
+          }
+        ],
+        "_states": [
+          {
+            "rasterizerState": {},
+            "blendState": {
+              "targets": [
+                {}
+              ]
+            },
+            "depthStencilState": {}
+          }
+        ],
+        "_props": [
+          {
+            "albedoScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "mainColor": {
+              "__type__": "cc.Color",
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 255
+            },
+            "mainTexture": {
+              "__uuid__": "b31d4bc4-cef8-44e7-b48c-6c107df6d179@b1ace",
+              "__expectedType__": "cc.Texture2D"
+            },
+            "emissiveScale": {
+              "__type__": "cc.Vec3",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "emissive": {
+              "__type__": "cc.Color",
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 255
+            },
+            "roughness": 0.4905323932585384,
+            "specularIntensity": 0
+          }
+        ]
+      }
+    }
+  }
+}

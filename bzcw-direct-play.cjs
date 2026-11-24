@@ -1,0 +1,1 @@
+const call=require('./bzcw-api.cjs');(async()=>{console.log(JSON.stringify(await call('execute_editor_script',{code:`const r=await Editor.Message.request('scene','editor-preview-set-play',true);return {result:r};`}),null,2));})();

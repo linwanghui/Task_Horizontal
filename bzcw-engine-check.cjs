@@ -1,0 +1,2 @@
+async function call(name,args){const r=await fetch('http://127.0.0.1:3002/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})});const j=await r.json();console.log(name,JSON.stringify(j));return j;}
+(async()=>{await call('scene_query',{action:'dirty'});await call('scene_manage',{action:'current'});await call('scene_manage',{action:'open',scene:'db://assets/Game_Bundles/93_BZCW/BZCW_Game.scene'});await call('debug_validate_scene',{});})();
