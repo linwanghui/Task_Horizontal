@@ -10,7 +10,10 @@ export class BZCW_PlayerHUD extends Component {
     @property([SpriteFrame]) animalIcons: (SpriteFrame | null)[] = [];
     @property([SpriteFrame]) foodIcons: SpriteFrame[] = [];
     @property(Node) trainingBar: Node | null = null;
-    @property({ min: 0.5, tooltip: '玩家可开始单杠锻炼的水平半径（米）' }) trainingRadius = 2.4;
+    @property(Node) trainingZone: Node | null = null;
+    @property(Node) upgradeZone: Node | null = null;
+    @property({ min: 0.5, tooltip: '单杠锻炼区域的水平半径（米）' }) trainingRadius = 1.36;
+    @property({ min: 0.5, tooltip: '单杠升级区域的水平半径（米）' }) upgradeRadius = 0.94;
     private garden: BZCW_GardenUI | null = null;
 
     onEnable() {
@@ -21,14 +24,18 @@ export class BZCW_PlayerHUD extends Component {
     start() {
         if (this.gardenPrefabs.length) {
             const player = this.getComponent(BZCW_PlayerTouchInput)?.player ?? null;
-            this.garden = new BZCW_GardenUI(this.node, this.gardenPrefabs, player, this.trainingBar, this.trainingRadius,
+            this.garden = new BZCW_GardenUI(this.node, this.gardenPrefabs, player, this.trainingBar,
+                this.trainingZone, this.upgradeZone, this.trainingRadius, this.upgradeRadius,
                 this.animalPrefabs, this.animalIcons, this.foodIcons);
         }
         this.resize();
     }
     update(dt: number) { this.garden?.update(dt); }
     onDestroy() { this.garden?.destroy(); }
-    lateUpdate() { this.resize(); }
+    lateUpdate(dt: number) {
+        this.resize();
+        this.garden?.lateUpdate(dt);
+    }
     onDisable() {
         view.off('canvas-resize', this.resize, this);
         view.off('design-resolution-changed', this.resize, this);

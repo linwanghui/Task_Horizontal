@@ -5,6 +5,15 @@ const { ccclass, property } = _decorator;
 // The camera can turn around during capture and sit several metres behind its subject.
 const TRACKING_CAMERA_MARGIN = 12;
 
+const AREA_NAMES: Record<string, string> = {
+    Forest: '森林',
+    Snow: '雪地',
+    Desert: '沙漠',
+    Mushroom: '蘑菇林',
+    Swamp: '沼泽',
+    Crystal: '水晶区',
+};
+
 type Template = { prefab: Prefab; start: number; entry: Vec3; length: number };
 type Slot = { node: Node; template: number };
 
@@ -62,6 +71,20 @@ export class BZCW_PetWorldEndless extends Component {
 
     logicalZ(worldZ: number) { return worldZ + this.offset; }
     worldZ(logicalZ: number) { return logicalZ - this.offset; }
+
+    getAreaTarget(index: number, progress: number): number | null {
+        const count = this.templates.length;
+        if (!count) return null;
+        const segment = this.templates[index % count];
+        return this.startZ + Math.floor(index / count) * this.routeLength + segment.start + segment.length * progress;
+    }
+
+    getAreaName(worldZ: number): string | null {
+        const count = this.templates.length;
+        if (!count) return null;
+        const { prefab } = this.templates[this.segmentAt(this.logicalZ(worldZ)) % count];
+        return AREA_NAMES[prefab.name.split('_').pop() ?? ''] ?? null;
+    }
 
     private segmentAt(z: number) {
         const progress = Math.max(0, z - this.startZ);

@@ -1,0 +1,55 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: zone-vs:vert
+      frag: zone-fs:frag
+      rasterizerState:
+        cullMode: none
+      depthStencilState:
+        depthTest: true
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+}%
+
+CCProgram zone-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  out vec2 v_uv;
+
+  vec4 vert () {
+    v_uv = a_texCoord;
+    return cc_matViewProj * cc_matWorld * vec4(a_position, 1.0);
+  }
+}%
+
+CCProgram zone-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <legacy/output-standard>
+  in vec2 v_uv;
+
+  vec4 frag () {
+    float x = v_uv.x;
+    float y = v_uv.y;
+    float ends = smoothstep(0.0, 0.015, min(x, 1.0 - x));
+    float edge = smoothstep(0.0, 0.08, y) * (1.0 - smoothstep(0.74, 1.0, y));
+    float distanceToLine = abs(y - 0.13);
+    float line = 1.0 - smoothstep(0.022, 0.065, distanceToLine);
+    float halo = exp(-85.0 * distanceToLine * distanceToLine);
+    float sweep = pow(max(0.0, 0.5 + 0.5 * cos(x * 16.0 - cc_time.x * 2.3)), 6.0);
+    vec3 gold = vec3(1.18, 0.55, 0.085);
+    vec3 whiteGold = vec3(2.3, 1.92, 1.04);
+    vec3 color = mix(gold, whiteGold, max(line, halo * 0.58)) * (1.0 + sweep * 0.34);
+    float surface = 0.38 + 0.34 * smoothstep(0.16, 0.28, y);
+    float alpha = ends * edge * min(0.98, surface + 0.49 * halo + 0.22 * line + sweep * 0.09);
+    return CCFragOutput(vec4(color, alpha));
+  }
+}%

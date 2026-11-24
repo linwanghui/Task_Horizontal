@@ -2,11 +2,16 @@ import { Node, sys, Vec3 } from 'cc';
 import { BZCW_FOOD_SHOP, BZCW_PROGRESSION } from './BZCW_Constant';
 
 const SAVE_KEY = '93_BZCW.training.v1';
-const BASE_ARM_POWER = 278;
-const ARM_POWER_PER_LEVEL = 20;
-const EXPERIENCE_PER_REP = 20;
+const STARTING_REPS_PER_LEVEL = 4;
+const EXTRA_REPS_PER_TIER = 2;
+const PLAYER_LEVELS_PER_TIER = 30;
 const STARTING_COINS = 150;
-const { dayMilliseconds, playerLevelCaps, barLevelCaps, barUpgradeCosts } = BZCW_PROGRESSION;
+const PASTURE_TIERS = [
+    { capacity: 3, scale: 1, crystal: false, cost: 0 },
+    { capacity: 5, scale: 1.12, crystal: true, cost: 300 },
+    { capacity: 8, scale: 1.26, crystal: true, cost: 1200 },
+] as const;
+const { barUpgradeCosts, baseArmPower, armPowerPerLevel } = BZCW_PROGRESSION;
 // Centers of the horizontal rails, in each imported mesh's local units.
 const railCenters = [
     [152.5, 9], [159.5, 7], [157.5, .5], [157.5, 3.5],
@@ -18,32 +23,38 @@ export class BZCW_TrainingProgress {
     level = 1;
     experience = 0;
     barLevel = 1;
+    private pastureLevel = 1;
     private balance = STARTING_COINS;
-    private startedAt = Date.now();
-    private unlockedDay = 1;
     private gardenState: unknown = null;
+    private throwPower: number | null = null;
     private readonly purchasedFoods = new Set<string>();
     equippedFood: string | null = null;
     private readonly variants: Node[];
 
-    constructor(private readonly bar: Node | null, private readonly radius: number) {
+    constructor(bar: Node | null) {
         this.variants = (bar?.children ?? []).filter(node => /^dangang\d+$/.test(node.name));
         this.variants.sort((a, b) => Number(a.name.slice(7)) - Number(b.name.slice(7)));
         try {
             const saved = JSON.parse(sys.localStorage.getItem(SAVE_KEY) ?? 'null');
             if (Number.isSafeInteger(saved?.level) && saved.level >= 1) {
-                this.level = Math.min(this.maxLevel, saved.level);
+                this.level = saved.level;
                 // The original save used one level for both the player and the bar.
                 const savedBarLevel = saved.barLevel ?? saved.level;
                 if (Number.isSafeInteger(savedBarLevel) && savedBarLevel >= 1) {
                     this.barLevel = Math.min(this.maxBarLevel, savedBarLevel);
                 }
-                if (this.level < this.maxLevel && Number.isSafeInteger(saved.experience) && saved.experience >= 0) {
-                    this.experience = Math.min(this.requiredExperience - 1, saved.experience);
+                if (Number.isSafeInteger(saved.experience) && saved.experience >= 0) {
+                    this.experience = saved.experience;
                 }
             }
             if (Number.isSafeInteger(saved?.coins) && saved.coins >= 0) {
                 this.balance = saved.coins;
+            }
+            if (Number.isSafeInteger(saved?.pastureLevel) && saved.pastureLevel >= 1) {
+                this.pastureLevel = Math.min(PASTURE_TIERS.length, saved.pastureLevel);
+            }
+            if (Number.isSafeInteger(saved?.throwPower) && saved.throwPower > 0) {
+                this.throwPower = saved.throwPower;
             }
             if (Array.isArray(saved?.purchasedFoods)) {
                 for (const food of BZCW_FOOD_SHOP) {
@@ -52,30 +63,33 @@ export class BZCW_TrainingProgress {
             }
             const equipped = BZCW_FOOD_SHOP.find(food => food.id === saved?.equippedFood);
             if (equipped && this.ownsFood(equipped.id, equipped.price)) this.equippedFood = equipped.id;
-            if (Number.isSafeInteger(saved?.startedAt) && saved.startedAt >= 0) this.startedAt = saved.startedAt;
-            if (Number.isSafeInteger(saved?.day) && saved.day > 0) this.unlockedDay = Math.min(playerLevelCaps.length, saved.day);
             this.gardenState = saved?.garden ?? null;
         } catch {
             // Training is still available if local storage is unavailable.
         }
-        if (!this.advanceDay()) this.save();
+        this.applyExperience();
+        if (this.throwPower !== null && this.throwPower >= this.armPower) this.throwPower = null;
+        this.save();
         this.updateBar();
     }
 
-    get armPower() { return BASE_ARM_POWER + (this.level - 1) * ARM_POWER_PER_LEVEL; }
-    get throwMultiplier() { return this.armPower / BASE_ARM_POWER; }
-    get requiredExperience() { return 60 + (this.level - 1) * 20; }
-    get experiencePerRep() { return EXPERIENCE_PER_REP + (this.barLevel - 1) * 5; }
-    get day() { return this.unlockedDay; }
-    get maxLevel() { return playerLevelCaps[playerLevelCaps.length - 1]; }
+    get armPower() { return baseArmPower + (this.level - 1) * armPowerPerLevel; }
+    get selectedArmPower() { return Math.min(this.throwPower ?? this.armPower, this.armPower); }
+    private get experienceTier() {
+        return Math.min(Math.floor((this.level - 1) / PLAYER_LEVELS_PER_TIER), barUpgradeCosts.length);
+    }
+    get requiredExperience() {
+        const tier = this.experienceTier;
+        return (STARTING_REPS_PER_LEVEL + EXTRA_REPS_PER_TIER * tier) * 2 ** tier + this.level - 1;
+    }
+    get experiencePerRep() { return 2 ** (this.barLevel - 1); }
+    get nextExperiencePerRep() {
+        return this.barLevel < this.maxBarLevel ? this.experiencePerRep * 2 : null;
+    }
     get maxBarLevel() { return Math.max(1, Math.min(this.variants.length, barUpgradeCosts.length + 1)); }
-    get nextPlayerLevelDay() { return this.level < this.maxLevel ? playerLevelCaps.findIndex(cap => cap > this.level) + 1 : null; }
-    get nextBarLevelDay() { return this.barLevel < this.maxBarLevel ? barLevelCaps.findIndex(cap => cap > this.barLevel) + 1 : null; }
-    get canTrain() { return this.level < playerLevelCaps[this.day - 1]; }
     get barUpgradeCost() { return barUpgradeCosts[this.barLevel - 1] ?? 0; }
     get canUpgradeBar() {
-        const day = this.nextBarLevelDay;
-        return day !== null && this.day >= day && this.balance >= this.barUpgradeCost;
+        return this.barLevel < this.maxBarLevel && this.balance >= this.barUpgradeCost;
     }
     get currentBar() { return this.variants[this.barLevel - 1] ?? null; }
     get coins() { return this.balance; }
@@ -84,18 +98,35 @@ export class BZCW_TrainingProgress {
         this.save();
     }
     get savedGarden() { return this.gardenState; }
+    get pastureTier() { return PASTURE_TIERS[this.pastureLevel - 1]; }
+    get nextPastureTier() { return PASTURE_TIERS[this.pastureLevel] ?? null; }
+    get canUpgradePasture() {
+        const next = this.nextPastureTier;
+        return next !== null && this.balance >= next.cost;
+    }
+
+    upgradePasture(): boolean {
+        const next = this.nextPastureTier;
+        if (!next || this.balance < next.cost) return false;
+        this.balance -= next.cost;
+        this.pastureLevel++;
+        this.save();
+        return true;
+    }
+
+    setThrowPower(value: number) {
+        if (!Number.isFinite(value)) return;
+        const power = Math.max(1, Math.min(this.armPower, Math.round(value)));
+        // Selecting maximum lets the setting follow future arm power increases.
+        const preference = power === this.armPower ? null : power;
+        if (preference === this.throwPower) return;
+        this.throwPower = preference;
+        this.save();
+    }
 
     saveGarden(state: unknown, coins = this.balance) {
         this.gardenState = state;
         this.coins = coins;
-    }
-
-    advanceDay(): boolean {
-        const elapsedDay = Math.min(playerLevelCaps.length, 1 + Math.floor((Date.now() - this.startedAt) / dayMilliseconds));
-        if (elapsedDay <= this.unlockedDay) return false;
-        this.unlockedDay = elapsedDay;
-        this.save();
-        return true;
     }
 
     ownsFood(id: string, price: number): boolean {
@@ -103,11 +134,10 @@ export class BZCW_TrainingProgress {
     }
 
     equipFood(id: string, price: number): boolean {
-        this.advanceDay();
         const food = BZCW_FOOD_SHOP.find(entry => entry.id === id);
         if (!food || price !== food.price) return false;
         if (!this.ownsFood(id, price)) {
-            if (this.day < food.unlockDay || this.balance < price) return false;
+            if (this.balance < price) return false;
             this.balance -= price;
             this.purchasedFoods.add(id);
         }
@@ -125,29 +155,36 @@ export class BZCW_TrainingProgress {
         return true;
     }
 
-    contains(player: Node | null): boolean {
-        if (!this.bar?.activeInHierarchy || !player) return false;
-        const a = this.bar.worldPosition;
-        const p = player.worldPosition;
-        return (a.x - p.x) ** 2 + (a.z - p.z) ** 2 <= this.radius ** 2 && Math.abs(a.y - p.y) <= 1.25;
+    completeRep(): number {
+        const award = this.experiencePerRep;
+        this.experience += award;
+        this.applyExperience();
+        this.save();
+        return award;
     }
 
-    completeRep(): boolean {
-        this.advanceDay();
-        if (!this.canTrain) return false;
-        const previousLevel = this.level;
-        this.experience += this.experiencePerRep;
-        while (this.canTrain && this.experience >= this.requiredExperience) {
-            this.experience -= this.requiredExperience;
-            this.level++;
+    private applyExperience() {
+        // Settle all affordable levels in each tier at once, including XP carried by older saves.
+        while (this.experience >= this.requiredExperience) {
+            const required = this.requiredExperience;
+            const tier = this.experienceTier;
+            const levelsLeft = tier === barUpgradeCosts.length ? Infinity
+                : (tier + 1) * PLAYER_LEVELS_PER_TIER - this.level + 1;
+            // Within a tier, successive levels cost required, required + 1, and so on.
+            const cost = (count: number) => count * (required + (count - 1) / 2);
+            let levels = 1;
+            let upper = Math.min(levelsLeft, Math.floor(this.experience / required));
+            while (levels < upper) {
+                const middle = levels + Math.ceil((upper - levels) / 2);
+                if (cost(middle) <= this.experience) levels = middle;
+                else upper = middle - 1;
+            }
+            this.experience -= cost(levels);
+            this.level += levels;
         }
-        if (!this.canTrain) this.experience = 0;
-        this.save();
-        return this.level > previousLevel;
     }
 
     upgradeBar(): boolean {
-        this.advanceDay();
         if (!this.canUpgradeBar) return false;
         this.balance -= this.barUpgradeCost;
         this.barLevel++;
@@ -160,8 +197,9 @@ export class BZCW_TrainingProgress {
         try {
             sys.localStorage.setItem(SAVE_KEY, JSON.stringify({
                 level: this.level, experience: this.experience, barLevel: this.barLevel, coins: this.balance,
-                purchasedFoods: [...this.purchasedFoods], equippedFood: this.equippedFood,
-                startedAt: this.startedAt, day: this.day, garden: this.gardenState,
+                purchasedFoods: [...this.purchasedFoods], equippedFood: this.equippedFood, throwPower: this.throwPower,
+                pastureLevel: this.pastureLevel,
+                garden: this.gardenState,
             }));
         } catch {
             // The current session retains its progress even if saving fails.

@@ -1,0 +1,94 @@
+{
+  "__type__": "cc.Material",
+  "_name": "BZCW_ThrowLedge",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "c8f66d17-351a-48da-a12c-0212d28575c4",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_ALBEDO_MAP": true
+    },
+    {
+      "USE_ALBEDO_MAP": true
+    },
+    {
+      "USE_ALBEDO_MAP": true
+    },
+    {
+      "USE_ALBEDO_MAP": true
+    },
+    {
+      "USE_ALBEDO_MAP": true
+    },
+    {
+      "USE_ALBEDO_MAP": true
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {
+        "cullMode": 0
+      }
+    },
+    {
+      "rasterizerState": {
+        "cullMode": 0
+      }
+    },
+    {
+      "rasterizerState": {
+        "cullMode": 0
+      }
+    },
+    {
+      "rasterizerState": {
+        "cullMode": 0
+      }
+    },
+    {
+      "rasterizerState": {
+        "cullMode": 0
+      }
+    },
+    {
+      "rasterizerState": {
+        "cullMode": 0
+      }
+    }
+  ],
+  "_props": [
+    {
+      "mainColor": {
+        "__type__": "cc.Color",
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 255
+      },
+      "roughness": 0.94,
+      "metallic": 0,
+      "specularIntensity": 0.05,
+      "tilingOffset": {
+        "__type__": "cc.Vec4",
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "w": 0
+      },
+      "mainTexture": {
+        "__uuid__": "ff6b783b-66b0-4594-bcd3-ab25f3226763@6c48a",
+        "__expectedType__": "cc.Texture2D"
+      }
+    },
+    {},
+    {},
+    {},
+    {},
+    {}
+  ]
+}

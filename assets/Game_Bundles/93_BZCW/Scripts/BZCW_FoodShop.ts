@@ -12,7 +12,6 @@ const ACTION_COLORS = {
     equipped: new Color(128, 116, 91),
     buy: new Color(184, 117, 43),
     unaffordable: new Color(146, 67, 50),
-    locked: new Color(105, 96, 86),
 };
 const RARITY_COLORS = {
     普通: new Color(111, 90, 66),
@@ -63,7 +62,7 @@ export class BZCW_FoodShop {
             node.setPosition(GAP + cardWidth / 2 + index * this.step, 0);
             node.getChildByName('Name')!.getComponent(Label)!.string = food.name;
             const rarity = node.getChildByName('Quality')!.getComponent(Label)!;
-            rarity.string = food.bonus > 0 ? `${food.tier} · 射程 +${Math.round(food.bonus * 100)}%` : food.tier;
+            rarity.string = food.bonus > 0 ? `${food.tier} · 区内射程 +${Math.round(food.bonus * 100)}%` : food.tier;
             rarity.color = RARITY_COLORS[food.tier];
             const purchase = node.getChildByName('Buy')!;
             purchase.getComponent(Sprite)!.enabled = false;
@@ -194,21 +193,19 @@ export class BZCW_FoodShop {
         return preview;
     }
 
-    refresh(coins: number, equippedIndex: number, owns: (index: number) => boolean, day: number) {
+    refresh(coins: number, equippedIndex: number, owns: (index: number) => boolean) {
         this.balance.string = coins.toLocaleString('zh-CN');
         for (const [index, food] of BZCW_FOOD_SHOP.entries()) {
             const card = this.cards[index];
             const equipped = index === equippedIndex;
             const owned = owns(index);
-            const locked = !owned && day < food.unlockDay;
             const affordable = coins >= food.price;
             const color = equipped ? ACTION_COLORS.equipped : owned ? ACTION_COLORS.equip :
-                locked ? ACTION_COLORS.locked : affordable ? ACTION_COLORS.buy : ACTION_COLORS.unaffordable;
+                affordable ? ACTION_COLORS.buy : ACTION_COLORS.unaffordable;
             if (card.color === color) continue;
             card.color = color;
-            card.label.string = equipped ? '已装备' : owned ? '装备' : locked ?
-                `第 ${food.unlockDay} 天解锁` : '购买  ' + food.price.toLocaleString('zh-CN');
-            card.button.interactable = !equipped && (owned || (!locked && affordable));
+            card.label.string = equipped ? '已装备' : owned ? '装备' : '购买  ' + food.price.toLocaleString('zh-CN');
+            card.button.interactable = !equipped && (owned || affordable);
             const { width, height } = card.button.node.getComponent(UITransform)!.contentSize;
             card.paint.clear();
             card.paint.fillColor = new Color(75, 47, 30);

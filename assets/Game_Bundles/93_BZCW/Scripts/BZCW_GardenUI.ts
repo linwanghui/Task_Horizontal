@@ -1,37 +1,49 @@
-import { assetManager, BlockInputEvents, Button, Color, director, Graphics, instantiate, Label, Node, Prefab, SceneAsset, Sprite, SpriteFrame, sys, UITransform, Vec3 } from 'cc';
+import { assetManager, BlockInputEvents, BoxCollider, Button, Color, director, Graphics, instantiate, Label, Node, Prefab, SceneAsset, Sprite, SpriteFrame, sys, Tween, tween, UIOpacity, UITransform, Vec3 } from 'cc';
 import Banner from '../../../Scripts/Banner';
 import { AudioManager, Audios } from '../../../Scripts/Framework/Managers/AudioManager';
 import { ProjectEvent, ProjectEventManager } from '../../../Scripts/Framework/Managers/ProjectEventManager';
 import { BZCW_PlayerController } from './BZCW_PlayerController';
+import { BZCW_TrainingHUD } from './BZCW_TrainingHUD';
 import { BZCW_TrainingProgress } from './BZCW_TrainingProgress';
+import { BZCW_TrainingZones } from './BZCW_TrainingZones';
 import { BZCW_AnimalWorld, CAPTURE_SECONDS } from './BZCW_AnimalWorld';
 import { ANIMALS as animals, animalIncome, animalTraits, readAnimalProgress, rollAnimal, type AnimalVariant, type OwnedAnimal } from './BZCW_AnimalData';
 
-import { BZCW_FOOD_SHOP as bait, BZCW_PROGRESSION } from './BZCW_Constant';
+import { BZCW_FOOD_SHOP as bait } from './BZCW_Constant';
 import { BZCW_AnimalIndex } from './BZCW_AnimalIndex';
 import { BZCW_PetManager } from './BZCW_PetManager';
 import { BZCW_FoodShop } from './BZCW_FoodShop';
+import { BZCW_ThrowPowerPanel } from './BZCW_ThrowPowerPanel';
+import { BZCW_PastureSign } from './BZCW_PastureSign';
+import { BZCW_PastureVisual } from './BZCW_PastureVisual';
 
-const panelNames = ['BaitShop', 'CharacterSelect', 'AnimalIndex', 'PetManager', 'ThrowMeter', 'CaptureResult', 'TrainingUpgrade', 'Settings'] as const;
+const panelNames = ['BaitShop', 'CharacterSelect', 'AnimalIndex', 'PetManager', 'ThrowMeter', 'CaptureResult', 'TrainingUpgrade', 'Settings', 'ThrowPower', 'Cheats'] as const;
 type Panel = (typeof panelNames)[number];
 const CHARACTER_SAVE = '93_BZCW.characters.v1';
 const HOME_SCENE_UUID = '71e88440-d68c-4f73-8b82-bfa75fb90d57';
-const capacity = 3;
 const pageSize = 4;
-const finalDay = BZCW_PROGRESSION.playerLevelCaps.length;
-const maxThrowPower = 20;
+const throwZoneReentryMargin = 0.25;
 const throwMeterTravel = 640;
+const maxThrowPower = 20;
+const trainingZoneReentryMargin = 0.16;
+const trainingSpeeds = [1, 2, 5, 10];
 
 export class BZCW_GardenUI {
     private readonly nodes = new Map<string, Node>();
     private readonly sceneHUD: Node | null;
     private readonly progressWidths = new Map<string, number>();
     private readonly shade = new Node('GardenModalShade');
+    private readonly throwFrame = new Node('ThrowCinematicFrame');
+    private readonly throwFrameGraphics: Graphics;
+    private throwFrameAmount = 0;
     private panel: Panel | null = null;
     private width = 0;
     private height = 0;
     private scale = 1;
     private readonly training: BZCW_TrainingProgress;
+    private readonly trainingHUD: BZCW_TrainingHUD;
+    private readonly trainingZones: BZCW_TrainingZones;
+    private readonly throwPowerPanel: BZCW_ThrowPowerPanel;
     private get coins() { return this.training.coins; }
     private set coins(value: number) { this.training.coins = value; }
     private readonly gripCenter = new Vec3();
@@ -41,17 +53,23 @@ export class BZCW_GardenUI {
     private readonly discovered: Set<number>;
     private readonly pets: Map<number, OwnedAnimal>;
     private readonly petManager: BZCW_PetManager;
+    private readonly pastureSign: BZCW_PastureSign;
+    private readonly pastureVisual: BZCW_PastureVisual;
+    private pasturePlaced = 0;
     private nextPetId: number;
     private repeatedCaptures: number;
-    private displayedDay: number;
     private readonly world: BZCW_AnimalWorld | null;
     private genericIcon: SpriteFrame | null = null;
-    private trainingTime: number | null = null;
-    private trainingDuration = 0;
+    private trainingActive = false;
+    private trainingZoneUsed = false;
+    private upgradeZoneUsed = false;
+    private readonly throwZone: BoxCollider | null;
+    private readonly throwZonePoint = new Vec3();
+    private throwZoneUsed = false;
     private throwTime = 0;
     private captureTime: number | null = null;
     private waitingForFlight = false;
-    private toastTime = 0;
+    private readonly toastOpacity: UIOpacity;
     private pendingAnimal: AnimalVariant | null = null;
     private throwDistance = 0;
     private elapsedIncome = 0;
@@ -61,11 +79,12 @@ export class BZCW_GardenUI {
     private readonly panelLayer = new Node('GardenPanels');
 
     constructor(private readonly hud: Node, prefabs: Prefab[], private readonly player: BZCW_PlayerController | null,
-        trainingBar: Node | null, trainingRadius: number, animalPrefabs: Prefab[],
+        trainingBar: Node | null, trainingZone: Node | null, upgradeZone: Node | null,
+        trainingRadius: number, upgradeRadius: number, animalPrefabs: Prefab[],
         private readonly animalIcons: (SpriteFrame | null)[], private readonly foodIcons: SpriteFrame[] = []) {
-        this.training = new BZCW_TrainingProgress(trainingBar, trainingRadius);
-        this.displayedDay = this.training.day;
-        const saved = readAnimalProgress(this.training.savedGarden, capacity);
+        this.throwZone = player?.node.scene?.getChildByName('BZCW_ThrowZone')?.getComponent(BoxCollider) ?? null;
+        this.training = new BZCW_TrainingProgress(trainingBar);
+        const saved = readAnimalProgress(this.training.savedGarden, this.training.pastureTier.capacity);
         this.discovered = saved.discovered;
         this.pets = saved.pets;
         this.nextPetId = saved.nextPetId;
@@ -75,13 +94,21 @@ export class BZCW_GardenUI {
         this.shade.layer = hud.layer;
         this.shade.addComponent(UITransform);
         this.shade.addComponent(BlockInputEvents);
+        this.shade.on(Node.EventType.TOUCH_END, () => {
+            if (this.panel === 'ThrowMeter') this.confirmThrow();
+            else if (this.panel === 'TrainingUpgrade' || this.panel === 'ThrowPower') this.setPanel(null);
+        }, this);
         this.graphics = this.shade.addComponent(Graphics);
+        this.throwFrame.layer = hud.layer;
+        this.throwFrame.active = false;
+        this.throwFrameGraphics = this.throwFrame.addComponent(Graphics);
+        hud.addChild(this.throwFrame);
         hud.addChild(this.shade);
         this.panelLayer.layer = hud.layer;
         this.panelLayer.addComponent(UITransform);
         hud.addChild(this.panelLayer);
         for (const prefab of prefabs) {
-            if (this.nodes.has(prefab.name)) continue;
+            if (prefab.name === 'Training' || this.nodes.has(prefab.name)) continue;
             const node = instantiate(prefab);
             node.active = prefab.name === 'GardenHUD';
             this.nodes.set(prefab.name, node);
@@ -94,32 +121,71 @@ export class BZCW_GardenUI {
                 this.panelLayer.addChild(node);
             }
         }
+        const toast = this.get('GardenNotification');
+        this.toastOpacity = toast.getComponent(UIOpacity) ?? toast.addComponent(UIOpacity);
+        const coinFrame = this.get('GardenHUD', 'Coins').getChildByName('Icon')?.getComponent(Sprite)?.spriteFrame ?? null;
+        this.trainingHUD = new BZCW_TrainingHUD(hud, this.panelLayer, coinFrame,
+            () => this.stopTraining(), () => this.upgradeTrainingBar());
+        this.nodes.set('TrainingUpgrade', this.trainingHUD.upgradePanel);
+        this.throwPowerPanel = new BZCW_ThrowPowerPanel(this.get('GardenHUD', 'Power'), this.panelLayer,
+            () => this.open('ThrowPower'), () => this.setPanel(null), value => {
+                this.training.setThrowPower(value);
+                this.refreshStats();
+            });
+        this.nodes.set('ThrowPower', this.throwPowerPanel.panel);
+        this.trainingZones = new BZCW_TrainingZones(hud, trainingBar, player?.camera ?? null,
+            trainingZone, upgradeZone, trainingRadius, upgradeRadius, coinFrame);
         this.shop = new BZCW_FoodShop(this.get('BaitShop'), player?.throwFlight?.foods ?? [],
             this.get('GardenHUD', 'Coins'), index => this.buy(index));
         const pastureParent = player?.node.scene?.getChildByName('Lobby_Facilities') ?? player?.node.scene;
+        const pastureRoot = player?.node.scene?.getChildByPath('BZCW_ObstacleBoxes/Fences/BZCW_Pasture') ?? null;
+        this.pastureVisual = new BZCW_PastureVisual(pastureRoot);
+        const pasture = this.training.pastureTier;
+        this.pastureVisual.apply(pasture.scale, pasture.crystal);
+        const pawFrame = this.get('GardenHUD').getChildByPath('OpenPets/Icon')?.getComponent(Sprite)?.spriteFrame ?? null;
+        this.pastureSign = new BZCW_PastureSign(hud, player?.camera ?? null,
+            pastureRoot?.getChildByName('BZCW_PastureSign') ?? null, coinFrame, () => this.upgradePasture(), pawFrame);
         this.world = pastureParent && player
-            ? new BZCW_AnimalWorld(pastureParent, animalPrefabs, player.throwFlight, () => player.visualHeight) : null;
+            ? new BZCW_AnimalWorld(pastureParent, animalPrefabs, player.throwFlight, () => player.visualHeight, pastureRoot) : null;
         this.restoreCharacter();
-        this.unlockFinalDayCharacter();
         for (const pet of this.pets.values()) {
-            if (pet.placed) this.world?.place(pet, true);
+            if (!pet.placed) continue;
+            this.pasturePlaced++;
+            this.world?.place(pet, true);
         }
         this.genericIcon = this.get('CaptureResult', 'TitleIcon').getComponent(Sprite)?.spriteFrame ?? null;
         this.animalIndex = new BZCW_AnimalIndex(this.get('AnimalIndex'), animalIcons, animalPrefabs, this.genericIcon);
-        this.petManager = new BZCW_PetManager(this.get('PetManager'), capacity,
+        this.petManager = new BZCW_PetManager(this.get('PetManager'),
             species => this.animalIndex.getIcon(species), id => this.place(id), id => this.sellPet(id), () => this.equipBest());
-        this.buildExtraControls();
+        this.get('GardenHUD', 'OpenThrow').active = false;
+        this.get('ThrowMeter', 'Throw').getComponent(Button)!.enabled = false;
+        this.get('ThrowMeter', 'Close').active = false;
+        this.text('ThrowMeter', 'Throw/Text', '点击屏幕任意位置投掷');
+        this.buildSettings();
+        this.buildCheats();
         this.bind();
         this.setPanel(null);
         this.refreshEquippedFood();
         this.refreshStats();
-        this.refreshTraining();
         if (player) player.gardenAction = this.handleAction;
     }
 
     destroy() {
         this.destroyed = true;
-        if (this.player?.gardenAction === this.handleAction) this.player.gardenAction = null;
+        if (this.player?.gardenAction === this.handleAction) {
+            this.player.gardenAction = null;
+            this.player.trainingUpgradeOpen = false;
+            this.player.throwPanelOpen = false;
+            this.player.stopPullUp();
+            this.player.setTrainingSpeed(1);
+        }
+        this.trainingHUD.destroy();
+        this.throwPowerPanel.destroy();
+        this.trainingZones.destroy();
+        this.pastureSign.destroy();
+        this.pastureVisual.destroy();
+        Tween.stopAllByTarget(this.get('GardenNotification'));
+        Tween.stopAllByTarget(this.toastOpacity);
         this.world?.destroy();
         this.shop.destroy();
         this.animalIndex.destroy();
@@ -129,6 +195,7 @@ export class BZCW_GardenUI {
             this.nodes.get('GardenHUD')?.destroy();
         }
         this.shade.destroy();
+        this.throwFrame.destroy();
         this.panelLayer.destroy();
     }
 
@@ -147,64 +214,76 @@ export class BZCW_GardenUI {
                 -shortcut.position.x / this.scale, fromScreenY(-height / 2 + 115 * this.scale));
         }
         for (const node of this.nodes.values()) {
-            if (node !== this.sceneHUD) node.setScale(this.scale, this.scale, 1);
+            if (node === this.sceneHUD || node === this.trainingHUD.upgradePanel || node === this.throwPowerPanel.panel) continue;
+            node.setScale(this.scale, this.scale, 1);
         }
-        const throwScale = Math.min(this.scale, height / 1000);
-        this.get('ThrowMeter').setScale(throwScale, throwScale, 1);
-        this.get('ThrowMeter', 'Throw').getComponent(UITransform)!.setContentSize(width / throwScale, height / throwScale);
         this.shop.layout(width, height);
         this.animalIndex.layout(width, height);
         this.petManager.layout(width, height);
-        this.get('Training').setPosition(0, -height / 2 + 170);
+        this.trainingHUD.layout(width, height);
+        this.throwPowerPanel.layout(width, height);
+        const throwScale = Math.min(this.scale, height / 1000);
+        this.get('ThrowMeter').setScale(throwScale, throwScale, 1);
         this.get('CaptureProgress').setPosition(0, -height / 2 + 175);
         this.get('CaptureResult').setPosition(-width / 4, 0);
         this.get('GardenNotification').setPosition(0, height / 2 - 235);
         this.shade.getComponent(UITransform)!.setContentSize(width, height);
         this.drawShade();
+        this.drawThrowFrame();
     }
 
     private drawShade() {
         const { width, height } = this.shade.getComponent(UITransform)!.contentSize;
         this.graphics.clear();
-        if (this.panel === 'ThrowMeter') return;
         this.graphics.fillColor = new Color(26, 27, 18, this.panel === 'CaptureResult' ? 55 : 158);
         this.graphics.rect(-width / 2, -height / 2, width, height);
         this.graphics.fill();
     }
 
+    private drawThrowFrame() {
+        const graphics = this.throwFrameGraphics;
+        this.throwFrame.active = this.throwFrameAmount > 0;
+        if (!this.throwFrame.active) return;
+        graphics.clear();
+        graphics.fillColor = Color.BLACK;
+        const barHeight = this.height * .065 * this.throwFrameAmount;
+        graphics.rect(-this.width / 2, -this.height / 2, this.width, barHeight);
+        graphics.rect(-this.width / 2, this.height / 2 - barHeight, this.width, barHeight);
+        graphics.fill();
+    }
+
     update(dt: number) {
         this.world?.update(dt);
         this.shop.update(dt);
-        if (this.toastTime > 0) {
-            this.toastTime -= dt;
-            if (this.toastTime <= 0) this.get('GardenNotification').active = false;
+        const frameTarget = this.player?.throwFlight?.windingUp ? 1 : 0;
+        if (this.throwFrameAmount !== frameTarget) {
+            const step = dt * (frameTarget ? 8 : 6);
+            this.throwFrameAmount = frameTarget ? Math.min(1, this.throwFrameAmount + step) : Math.max(0, this.throwFrameAmount - step);
+            this.drawThrowFrame();
         }
         this.elapsedIncome += dt;
         if (this.elapsedIncome >= 1) {
             const seconds = Math.floor(this.elapsedIncome);
             this.elapsedIncome -= seconds;
-            this.training.advanceDay();
-            const nextDay = this.training.day !== this.displayedDay;
-            this.displayedDay = this.training.day;
             let income = 0;
             for (const pet of this.pets.values()) {
                 if (pet.placed) income += animalIncome(pet) * seconds;
             }
-            if (income > 0) this.coins += income;
-            if (nextDay) {
-                this.unlockFinalDayCharacter();
-                if (this.panel === 'CharacterSelect') this.refreshCharacters();
-                this.refreshTraining();
+            if (income > 0) {
+                this.coins += income;
+                this.refreshStats();
             }
-            if (income > 0 || nextDay) this.refreshStats();
         }
-        this.updateTraining(dt);
-        const atThrowEdge = this.player?.atThrowEdge === true;
-        this.get('GardenHUD', 'OpenThrow').active = atThrowEdge && !this.waitingForFlight && this.captureTime === null;
-        if (this.panel === 'ThrowMeter' && !atThrowEdge) this.setPanel(null);
+        this.updateTraining();
+        if (this.throwZoneUsed && !this.isInThrowZone(throwZoneReentryMargin)) this.throwZoneUsed = false;
         if (this.panel === 'ThrowMeter') {
-            this.throwTime += dt;
-            this.updateThrowMeter();
+            if (!this.isInThrowZone()) this.setPanel(null);
+            else {
+                this.throwTime += dt;
+                this.updateThrowMeter();
+            }
+        } else if (!this.throwZoneUsed) {
+            this.openThrowMeter();
         }
         if (this.waitingForFlight && !this.player?.throwFlight?.busy) {
             this.waitingForFlight = false;
@@ -226,15 +305,30 @@ export class BZCW_GardenUI {
         }
     }
 
+    lateUpdate(dt: number) {
+        this.trainingHUD.update(dt);
+        this.trainingZones.updatePrice(this.training.barUpgradeCost, this.training.barLevel >= this.training.maxBarLevel,
+            !this.trainingActive && !this.panel && !this.waitingForFlight && this.captureTime === null);
+        const pasture = this.training.pastureTier;
+        const nextPasture = this.training.nextPastureTier;
+        this.pastureSign.update({
+            placed: this.pasturePlaced,
+            capacity: pasture.capacity,
+            nextCapacity: nextPasture?.capacity ?? null,
+            cost: nextPasture?.cost ?? 0,
+            canUpgrade: this.training.canUpgradePasture,
+            crystal: pasture.crystal,
+        }, !this.panel && !this.trainingActive && !this.waitingForFlight && this.captureTime === null);
+    }
+
     private readonly handleAction = (action: string) => {
-        if (this.panel || this.waitingForFlight || this.captureTime !== null) return;
-        if (action === 'Throw') {
-            if (!this.player?.atThrowEdge) return;
-            this.stopTraining();
-            this.throwTime = 0;
-            this.updateThrowMeter();
-            this.setPanel('ThrowMeter');
-        } else if (action === 'PullUp') this.toggleTraining();
+        if (action === 'Throw') this.openThrowMeter();
+        if (action === 'Cheats') {
+            if (this.panel === 'Cheats') this.setPanel(null);
+            else if (!this.panel && !this.waitingForFlight && this.captureTime === null && !this.player?.throwFlight?.busy) {
+                this.setPanel('Cheats');
+            }
+        }
     };
 
     private bind() {
@@ -260,21 +354,13 @@ export class BZCW_GardenUI {
         this.click('CharacterSelect', 'Character0/Use', () => this.chooseCharacter(0));
         this.click('CharacterSelect', 'Character1/Use', () => this.chooseCharacter(1));
         this.click('CharacterSelect', 'Character1/Get_Video', () => this.unlockCharacter());
-        this.click('GardenHUD', 'OpenThrow', () => this.handleAction('Throw'));
-        for (const name of panelNames) this.click(name, 'Close', () => {
-            if (name === 'CaptureResult') this.acceptResult();
-            else this.setPanel(null);
-        });
-        this.click('Training', 'Stop', () => this.toggleTraining());
-        this.click('Training', 'Upgrade', () => {
-            if (this.nearTrainingBar) this.open('TrainingUpgrade');
-        });
-        this.click('TrainingUpgrade', 'Upgrade', () => {
-            if (!this.nearTrainingBar || !this.training.upgradeBar()) return;
-            this.refreshStats();
-            this.notify('单杠已升至 Lv.' + this.training.barLevel);
-        });
-        this.click('ThrowMeter', 'Throw', () => this.throwBait());
+        for (const name of panelNames) {
+            if (name === 'TrainingUpgrade' || name === 'ThrowPower' || name === 'ThrowMeter') continue;
+            this.click(name, 'Close', () => {
+                if (name === 'CaptureResult') this.acceptResult();
+                else this.setPanel(null);
+            });
+        }
         this.click('CaptureResult', 'Accept', () => this.acceptResult());
     }
 
@@ -303,37 +389,50 @@ export class BZCW_GardenUI {
         return button;
     }
 
-    private buildExtraControls() {
-        const training = this.get('Training'), stop = this.get('Training', 'Stop');
-        this.button(training, stop, 'Upgrade', '升级', 163, 28, 94);
+    private buildGardenPanel(name: 'Settings' | 'Cheats', title: string) {
         const result = this.get('CaptureResult');
-        const upgrade = new Node('TrainingUpgrade');
-        upgrade.layer = this.hud.layer;
-        upgrade.addComponent(UITransform).setContentSize(542, 337);
-        this.panelLayer.addChild(upgrade);
-        this.nodes.set(upgrade.name, upgrade);
-        for (const name of ['PanelBackground', 'Title', 'Close']) upgrade.addChild(instantiate(result.getChildByName(name)!));
-        this.text('TrainingUpgrade', 'Title', '单杠升级');
-        const detail = new Node('Details');
-        detail.layer = this.hud.layer;
-        upgrade.addChild(detail);
-        detail.addComponent(UITransform).setContentSize(460, 152);
-        detail.setPosition(0, 5);
-        const label = detail.addComponent(Label);
-        label.fontSize = 25; label.lineHeight = 34;
-        label.color = new Color(70, 52, 33, 255);
-        this.button(upgrade, this.get('CaptureResult', 'Accept'), 'Upgrade', '升级单杠', 0, -111, 230);
+        const panel = new Node(name);
+        panel.layer = this.hud.layer;
+        panel.addComponent(UITransform).setContentSize(542, 337);
+        this.panelLayer.addChild(panel);
+        this.nodes.set(name, panel);
+        for (const child of ['PanelBackground', 'Title', 'Close']) panel.addChild(instantiate(result.getChildByName(child)!));
+        this.text(name, 'Title', title);
+        return panel;
+    }
+
+    private buildSettings() {
+        const settings = this.buildGardenPanel('Settings', '设置');
         const pageButton = this.get('CaptureResult', 'Accept');
-        const settings = new Node('Settings');
-        settings.layer = this.hud.layer;
-        settings.addComponent(UITransform).setContentSize(542, 337);
-        this.panelLayer.addChild(settings);
-        this.nodes.set(settings.name, settings);
-        for (const name of ['PanelBackground', 'Title', 'Close']) settings.addChild(instantiate(result.getChildByName(name)!));
-        this.text('Settings', 'Title', '设置');
         this.button(settings, pageButton, 'Music', '', 0, 48, 300);
         this.button(settings, pageButton, 'Sound', '', 0, -18, 300);
-        this.button(settings, stop, 'Home', '返回主页', 0, -108, 230);
+        this.button(settings, pageButton, 'Home', '返回主页', 0, -108, 230);
+    }
+
+    private buildCheats() {
+        const panel = this.buildGardenPanel('Cheats', '作弊面板');
+        const source = this.get('CaptureResult', 'Accept');
+        const speedLabel = instantiate(this.get('Cheats', 'Title'));
+        speedLabel.name = 'TrainingSpeed';
+        panel.addChild(speedLabel);
+        speedLabel.setPosition(0, 59);
+        const label = speedLabel.getComponent(Label)!;
+        label.fontSize = 28;
+        label.lineHeight = 34;
+        label.string = '锻炼速度 ×1';
+        trainingSpeeds.forEach((speed, index) => {
+            const node = this.button(panel, source, 'Speed' + speed, '×' + speed, (index - 1.5) * 104, 0, 94);
+            node.on(Button.EventType.CLICK, () => {
+                this.player?.setTrainingSpeed(speed);
+                label.string = '锻炼速度 ×' + speed;
+            });
+        });
+        const coins = this.button(panel, source, 'AddCoins', '增加 10,000 金币', 0, -89, 300);
+        coins.on(Button.EventType.CLICK, () => {
+            this.coins += 10000;
+            this.refreshStats();
+            this.notify('金币 +10,000');
+        });
     }
 
     private playSettingsClick() {
@@ -407,16 +506,24 @@ export class BZCW_GardenUI {
         if (panel === 'CharacterSelect') this.refreshCharacters();
         if (panel === 'AnimalIndex') this.animalIndex.refresh(this.discovered);
         if (panel === 'PetManager') this.refreshPets();
-        if (panel === 'TrainingUpgrade') this.refreshTraining();
+        if (panel === 'TrainingUpgrade') this.trainingHUD.refreshUpgrade(this.training);
+        if (panel === 'ThrowPower') {
+            this.throwPowerPanel.layout(this.width, this.height);
+            this.refreshThrowPower();
+        }
         if (panel === 'Settings') this.refreshSettings();
         this.setPanel(panel);
     }
 
     private setPanel(panel: Panel | null) {
         this.panel = panel;
+        if (this.player) {
+            this.player.trainingUpgradeOpen = panel === 'TrainingUpgrade' || panel === 'Cheats';
+            this.player.throwPanelOpen = panel === 'ThrowMeter';
+        }
         this.shade.active = panel !== null;
         if (panel) this.drawShade();
-        this.get('GardenHUD').active = panel === null;
+        this.get('GardenHUD').active = panel === null || panel === 'ThrowPower' || panel === 'Cheats';
         for (const name of panelNames) this.get(name).active = name === panel;
         this.shop.setOpen(panel === 'BaitShop');
         this.animalIndex.setOpen(panel === 'AnimalIndex' || panel === 'PetManager');
@@ -481,24 +588,18 @@ export class BZCW_GardenUI {
         }
     }
 
-    private unlockFinalDayCharacter() {
-        if (this.alternateUnlocked || this.training.day < finalDay) return;
-        this.alternateUnlocked = true;
-        this.saveCharacter();
-    }
-
     private refreshShop() {
         this.shop.refresh(this.coins, this.equippedBait, index => {
             const food = bait[index];
             return this.training.ownsFood(food.id, food.price);
-        }, this.training.day);
+        });
     }
 
     private buy(index: number) {
         const entry = bait[index];
         if (!entry) return;
         if (!this.training.equipFood(entry.id, entry.price)) {
-            this.notify(this.training.day < entry.unlockDay ? '第 ' + entry.unlockDay + ' 天解锁' : '金币不足');
+            this.notify('金币不足');
             return;
         }
         this.refreshEquippedFood();
@@ -512,7 +613,7 @@ export class BZCW_GardenUI {
     }
 
     private refreshPets() {
-        this.petManager.refresh(this.pets.values());
+        this.petManager.refresh(this.pets.values(), this.training.pastureTier.capacity);
     }
 
     private saveAnimals(coins = this.coins) {
@@ -524,15 +625,17 @@ export class BZCW_GardenUI {
 
     private setPlaced(pet: OwnedAnimal, placed: boolean) {
         if (pet.placed === placed) return true;
+        if (placed && this.pasturePlaced >= this.training.pastureTier.capacity) return false;
         if (!this.world?.place(pet, placed)) return false;
         pet.placed = placed;
+        this.pasturePlaced += placed ? 1 : -1;
         return true;
     }
 
     private place(id: number) {
         const pet = this.pets.get(id);
         if (!pet) return;
-        if (!pet.placed && [...this.pets.values()].filter(entry => entry.placed).length >= capacity) {
+        if (!pet.placed && this.pasturePlaced >= this.training.pastureTier.capacity) {
             this.notify('围栏已满，请先收回一只动物');
             return;
         }
@@ -556,6 +659,7 @@ export class BZCW_GardenUI {
     }
 
     private equipBest() {
+        const capacity = this.training.pastureTier.capacity;
         const ranked = [...this.pets.values()].sort((a, b) => animalIncome(b) - animalIncome(a) || a.id - b.id);
         const best = ranked.slice(0, capacity);
         for (const pet of ranked.slice(capacity)) this.setPlaced(pet, false);
@@ -564,104 +668,127 @@ export class BZCW_GardenUI {
         this.refreshPets();
     }
 
-    private stopTraining() {
-        if (this.trainingTime === null) return;
-        this.trainingTime = null;
-        this.player?.stopPullUp();
-        this.refreshTraining();
-    }
-
-    private get nearTrainingBar() { return this.training.contains(this.player?.node ?? null); }
-
-    private toggleTraining() {
-        if (this.trainingTime !== null) {
-            this.stopTraining();
-        } else if (!this.nearTrainingBar) {
-            this.notify('靠近单杠后可以锻炼');
-        } else if (!this.training.canTrain) {
-            const day = this.training.nextPlayerLevelDay;
-            this.notify(day === null ? '玩家已满级' : '第 ' + day + ' 天可继续升级');
-        } else if (!this.startTrainingRep()) {
-            this.notify('站稳后开始锻炼');
-        } else {
-            this.refreshTraining();
-        }
-    }
-
-    private startTrainingRep(): boolean {
-        const duration = this.player?.pullUpDuration ?? 0;
-        const bar = this.training.currentBar;
-        if (!this.training.canTrain || !bar || !this.player?.canTrain || !Number.isFinite(duration) || duration <= 0) return false;
-        if (!this.training.getGripCenter(this.gripCenter) || !this.player.gripBar(this.gripCenter, bar.worldRotation)) return false;
-        this.trainingDuration = duration;
-        this.trainingTime = 0;
-        return true;
-    }
-
-    private updateTraining(dt: number) {
-        if (this.panel === 'TrainingUpgrade' && !this.nearTrainingBar) this.setPanel(null);
-        const available = this.nearTrainingBar && !this.panel && !this.waitingForFlight && this.captureTime === null;
-        this.get('Training').active = available;
-        if (this.trainingTime === null) return;
-        if (!available || !this.player?.canTrain) {
-            this.stopTraining();
+    private upgradePasture() {
+        if (this.panel || this.trainingActive || this.waitingForFlight || this.captureTime !== null || !this.training.nextPastureTier) return;
+        if (!this.training.upgradePasture()) {
+            this.notify('金币不足');
             return;
         }
-        this.trainingTime += Math.min(dt, 0.05);
-        if (this.trainingTime < this.trainingDuration) return;
-        if (this.training.completeRep()) {
-            this.refreshStats();
-            this.notify('玩家已升至 Lv.' + this.training.level);
+        const pasture = this.training.pastureTier;
+        this.pastureVisual.apply(pasture.scale, pasture.crystal);
+        this.refreshStats();
+        this.refreshPets();
+        this.notify('围栏容量已提升至 ' + pasture.capacity);
+    }
+
+    private stopTraining() {
+        this.trainingActive = false;
+        this.player?.stopPullUp();
+        this.trainingHUD.hideTraining();
+    }
+
+    private upgradeTrainingBar() {
+        if (this.panel !== 'TrainingUpgrade' || !this.trainingZones.containsUpgrade(this.player?.node ?? null) ||
+            !this.training.upgradeBar()) return;
+        this.refreshStats();
+        this.notify('单杠已升至 Lv.' + this.training.barLevel);
+    }
+
+    private startTraining() {
+        const bar = this.training.currentBar;
+        if (!bar || !this.player || !this.training.getGripCenter(this.gripCenter) ||
+            !this.player.gripBar(this.gripCenter, bar.worldRotation, this.awardTrainingRep)) return;
+        this.trainingActive = true;
+        this.trainingHUD.showTraining(this.training);
+    }
+
+    private updateTraining() {
+        const player = this.player;
+        if (!player) return;
+        if (this.trainingActive) {
+            if (!player.isPullingUp || (this.panel && this.panel !== 'Cheats') || this.waitingForFlight ||
+                this.captureTime !== null) this.stopTraining();
+            return;
         }
-        if (!this.startTrainingRep()) this.stopTraining();
-        this.refreshTraining();
+        if (!this.trainingZones.containsTraining(player.node, trainingZoneReentryMargin)) this.trainingZoneUsed = false;
+        if (!this.trainingZones.containsUpgrade(player.node, trainingZoneReentryMargin)) this.upgradeZoneUsed = false;
+        const insideUpgrade = this.trainingZones.containsUpgrade(player.node);
+        if (this.panel === 'TrainingUpgrade' && !insideUpgrade) this.setPanel(null);
+        if (this.panel || this.waitingForFlight || this.captureTime !== null || !player.canTrain) return;
+
+        if (insideUpgrade && !this.upgradeZoneUsed) {
+            this.upgradeZoneUsed = true;
+            this.open('TrainingUpgrade');
+            return;
+        }
+        if (this.trainingZoneUsed || !this.trainingZones.containsTraining(player.node)) return;
+        this.trainingZoneUsed = true;
+        this.startTraining();
     }
 
-    private refreshTraining() {
-        const training = this.training;
-        const playerMaxed = training.level >= training.maxLevel;
-        const nextLevelDay = training.nextPlayerLevelDay;
-        this.text('Training', 'Title', '玩家 Lv.' + training.level);
-        this.text('Training', 'Level', '+' + training.experiencePerRep + ' 经验 / 次');
-        this.text('Training', 'Progress/Experience', playerMaxed ? '已满级' : !training.canTrain ? '第 ' + nextLevelDay + ' 天开放下一等级' :
-            '经验 ' + training.experience + '/' + training.requiredExperience);
-        this.text('Training', 'Stop/Text', this.trainingTime === null ? '锻炼' : '停止');
-        this.progress('Training', playerMaxed ? 1 : training.experience / training.requiredExperience);
-        const maxed = training.barLevel >= training.maxBarLevel;
-        const nextBarDay = training.nextBarLevelDay;
-        const barLocked = nextBarDay !== null && nextBarDay > training.day;
-        const cost = training.barUpgradeCost.toLocaleString('zh-CN');
-        this.text('TrainingUpgrade', 'Details', '第 ' + training.day + ' / ' + finalDay + ' 天 · 单杠 Lv.' + training.barLevel + '\n每次锻炼 +' + training.experiencePerRep + ' 经验\n' +
-            (maxed ? '已达最高等级' : barLocked ? '第 ' + nextBarDay + ' 天开放下一等级' :
-                '升级费用 ' + cost + ' 金币\n当前金币 ' + this.coins.toLocaleString('zh-CN')));
-        this.text('TrainingUpgrade', 'Upgrade/Text', maxed ? '已满级' : barLocked ? '未到解锁日' : training.canUpgradeBar ? '升级单杠' : '金币不足');
-        this.get('TrainingUpgrade', 'Upgrade').getComponent(Button)!.interactable = training.canUpgradeBar;
+    private readonly awardTrainingRep = () => {
+        if (!this.trainingActive || !this.player?.isPullingUp) return;
+        const previousLevel = this.training.level;
+        const gain = this.training.completeRep();
+        this.trainingHUD.showRep(gain, this.player.node, this.player.camera, this.training);
+        if (this.training.level !== previousLevel) this.refreshStats();
+    };
+
+    private isInThrowZone(margin = 0) {
+        const player = this.player;
+        if (!player) return false;
+        const zone = this.throwZone;
+        if (!zone) return player.atThrowEdge;
+        return zone.enabledInHierarchy && player.overlapsTrigger(zone, margin);
     }
 
-    private get throwMeterPosition() { return 1 - Math.abs(this.throwTime % 1.8 - 0.9) / 0.9; }
+    private openThrowMeter() {
+        const player = this.player;
+        if (this.panel || this.waitingForFlight || this.captureTime !== null || this.throwZoneUsed ||
+            !player?.canTrain || player.isPullingUp || !player.throwFlight?.route ||
+            !player.throwFlight.foods[this.equippedBait] || !this.isInThrowZone()) return;
+        this.throwZoneUsed = true;
+        this.throwTime = 0;
+        this.updateThrowMeter();
+        this.setPanel('ThrowMeter');
+    }
+
+    private get throwMeterPosition() { return 1 - Math.abs(this.throwTime % 1.8 - .9) / .9; }
 
     private get throwPower() { return Math.round(maxThrowPower * this.throwMeterPosition); }
 
     private updateThrowMeter() {
         const meter = this.get('ThrowMeter', 'Meter');
-        const pointer = this.get('ThrowMeter', 'Pointer');
-        pointer.setPosition(meter.position.x, meter.position.y + throwMeterTravel * (this.throwMeterPosition - 0.5));
+        this.get('ThrowMeter', 'Pointer').setPosition(meter.position.x, meter.position.y + throwMeterTravel * (this.throwMeterPosition - .5));
         this.text('ThrowMeter', 'Pointer/Value', '+' + this.throwPower);
+        const pulse = 1 + .09 * Math.sin(this.throwTime * Math.PI * 2 / 1.1);
+        this.get('ThrowMeter', 'Throw/Text').setScale(pulse, pulse, 1);
     }
 
-    private throwBait() {
-        const player = this.player;
-        if (this.panel !== 'ThrowMeter' || !player?.atThrowEdge || !player.throwFlight) return;
-        const force = this.throwPower / maxThrowPower;
-        const index = this.equippedBait;
-        const food = bait[index];
-        const rangeMultiplier = this.training.throwMultiplier * (1 + food.bonus);
-        if (!player.playAction('Throw', force, rangeMultiplier, index)) {
-            this.notify('落地后再投掷');
-            return;
-        }
-        this.setPanel(null);
+    private confirmThrow() {
+        if (this.panel !== 'ThrowMeter' || !this.isInThrowZone()) return;
+        if (!this.player?.playAction('Throw', this.throwPower / maxThrowPower, this.training.selectedArmPower, this.equippedBait)) return;
         this.waitingForFlight = true;
+        this.setPanel(null);
+    }
+
+    private refreshThrowPower() {
+        const player = this.player;
+        const flight = player?.throwFlight;
+        const route = flight?.route;
+        let landing = '暂无路线';
+        const target = flight?.getThrowTarget(1, this.training.selectedArmPower, this.equippedBait);
+        if (player && route && target) {
+            const zone = this.throwZone;
+            const startZ = zone ? Vec3.transformMat4(this.throwZonePoint, zone.center, zone.node.worldMatrix).z
+                : player.node.worldPosition.z;
+            const endZ = route.worldZ(target.logicalZ);
+            const distance = Math.abs(endZ - startZ);
+            const area = route.getAreaName(endZ);
+            const meters = `${Math.round(distance).toLocaleString('zh-CN')} 米`;
+            landing = `${area ?? ''}${target.area + 1} 区 · ${meters}`;
+        }
+        this.throwPowerPanel.refresh(this.training.selectedArmPower, this.training.armPower, landing);
     }
 
     private startCapture(distance: number) {
@@ -706,10 +833,11 @@ export class BZCW_GardenUI {
     }
 
     private refreshStats() {
-        this.text('GardenHUD', 'Power/Value', this.training.armPower.toLocaleString('zh-CN'));
+        this.text('GardenHUD', 'Power/Value', this.training.selectedArmPower.toLocaleString('zh-CN'));
         this.text('GardenHUD', 'Coins/Value', this.coins.toLocaleString('zh-CN'));
         if (this.panel === 'BaitShop') this.refreshShop();
-        if (this.panel === 'TrainingUpgrade') this.refreshTraining();
+        if (this.panel === 'TrainingUpgrade') this.trainingHUD.refreshUpgrade(this.training);
+        if (this.panel === 'ThrowPower') this.refreshThrowPower();
     }
 
     private progress(view: string, value: number) {
@@ -726,9 +854,24 @@ export class BZCW_GardenUI {
     private notify(message: string) {
         this.text('GardenNotification', 'Message', message);
         const toast = this.get('GardenNotification');
+        Tween.stopAllByTarget(toast);
+        Tween.stopAllByTarget(this.toastOpacity);
+        const y = this.height / 2 - 235;
+        toast.setPosition(0, y);
+        this.toastOpacity.opacity = 0;
         toast.active = true;
         toast.setSiblingIndex(this.panelLayer.children.length - 1);
-        this.toastTime = 2.5;
+        tween(toast)
+            .to(.2, { position: new Vec3(0, y + 32, 0) }, { easing: 'backOut' })
+            .delay(1)
+            .to(.3, { position: new Vec3(0, y + 55, 0) })
+            .start();
+        tween(this.toastOpacity)
+            .to(.2, { opacity: 255 })
+            .delay(1)
+            .to(.3, { opacity: 0 })
+            .call(() => { toast.active = false; })
+            .start();
     }
 }
 

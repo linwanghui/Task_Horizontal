@@ -16,7 +16,7 @@ export class BZCW_PetManager {
     private readonly count: Label;
     private readonly equipBest: Button;
 
-    constructor(private readonly root: Node, private readonly capacity: number,
+    constructor(private readonly root: Node,
         private readonly iconFor: (species: number) => SpriteFrame | null,
         private readonly move: (id: number) => void, private readonly sell: (id: number) => void,
         equipBest: () => void) {
@@ -53,20 +53,20 @@ export class BZCW_PetManager {
         this.root.setScale(scale, scale, 1);
     }
 
-    refresh(pets: Iterable<OwnedAnimal>) {
+    refresh(pets: Iterable<OwnedAnimal>, capacity: number) {
         const offset = this.root.activeInHierarchy ? this.scroll.getScrollOffset().y : 0;
         this.scroll.stopAutoScroll();
         const animals = [...pets];
         const placed = animals.filter(pet => pet.placed);
         const bag = animals.filter(pet => !pet.placed);
-        this.count.string = placed.length + ' / ' + this.capacity;
+        this.count.string = placed.length + ' / ' + capacity;
         this.equipBest.interactable = animals.length > 0;
         for (const row of [...this.content.children]) {
             row.removeFromParent();
             row.destroy();
         }
         let top = 8;
-        top = this.section('围栏  ' + placed.length + ' / ' + this.capacity, '围栏还没有动物', placed, top);
+        top = this.section('围栏  ' + placed.length + ' / ' + capacity, '围栏还没有动物', placed, top);
         top = this.section('背包  ' + bag.length, '背包还没有动物', bag, top + 8);
         const height = Math.max(VIEW_HEIGHT, top + 8);
         this.content.getComponent(UITransform)!.height = height;

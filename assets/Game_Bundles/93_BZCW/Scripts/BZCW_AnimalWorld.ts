@@ -10,7 +10,9 @@ const QUALITY_FINISHES = [
 ];
 const RAINBOW_QUALITY = 3;
 const ADULT_HEIGHT = 1.7;
-const PASTURE_FENCES = { left: -16.86, right: -2.68, back: -.84, front: 10.53 };
+const PASTURE_HALF_WIDTH = 7.09;
+const PASTURE_HALF_DEPTH = 5.69;
+const PASTURE_EDGE_PADDING = .75;
 const APPROACH_SECONDS = 4.5;
 export const CAPTURE_SECONDS = APPROACH_SECONDS + .8;
 type Pet = { node: Node; dimensions: Vec3; animation: SkeletalAnimation | null; state: string; goal: Vec3; pause: number };
@@ -50,10 +52,15 @@ export class BZCW_AnimalWorld {
     private readonly qualityMaterials = new Map<Material, Material[]>();
     private rainbowTexture: Texture2D | null = null;
     private readonly delta = new Vec3();
+    private readonly pastureWorldPoint = new Vec3();
     private catching: Pet | null = null;
     private marker: Node | null = null;
     private ringMesh: Mesh | null = null;
     private ringMaterial: Material | null = null;
+    private revealFx: Node | null = null;
+    private revealMesh: Mesh | null = null;
+    private revealMaterial: Material | null = null;
+    private readonly revealColor = new Color(255, 216, 122);
     private readonly landing = new Vec3();
     private readonly approach = new Vec3();
     private readonly arrival = new Vec3();
@@ -62,7 +69,7 @@ export class BZCW_AnimalWorld {
     private revealed = false;
 
     constructor(parent: Node, private readonly prefabs: Prefab[], private readonly flight: BZCW_ThrowFlight | null,
-        private readonly playerHeight: () => number) {
+        private readonly playerHeight: () => number, private readonly pastureRoot: Node | null = null) {
         parent.addChild(this.pasture);
     }
 
@@ -157,14 +164,18 @@ export class BZCW_AnimalWorld {
     }
 
     private pickGoal(pet: Pet) {
-        const { left, right, back, front } = PASTURE_FENCES;
         // Leave space for the footprint at any facing, including when a giant animal turns.
-        const radius = Math.hypot(pet.dimensions.x, pet.dimensions.z) / 2;
-        const xInset = Math.min(radius, (right - left) / 2);
-        const zInset = Math.min(radius, (front - back) / 2);
-        const minX = Math.max(-15.3, left + xInset), maxX = Math.min(-4.9, right - xInset);
-        const minZ = Math.max(.6, back + zInset), maxZ = Math.min(9.1, front - zInset);
-        pet.goal.set(minX + Math.random() * (maxX - minX), .08, minZ + Math.random() * (maxZ - minZ));
+        const radius = Math.hypot(pet.dimensions.x, pet.dimensions.z) / 2 + PASTURE_EDGE_PADDING;
+        const scale = this.pastureRoot?.worldScale ?? Vec3.ONE;
+        const halfX = Math.max(0, PASTURE_HALF_WIDTH - radius / Math.abs(scale.x));
+        const halfZ = Math.max(0, PASTURE_HALF_DEPTH - radius / Math.abs(scale.z));
+        pet.goal.set((Math.random() * 2 - 1) * halfX, .08, (Math.random() * 2 - 1) * halfZ);
+        if (this.pastureRoot) {
+            Vec3.transformMat4(this.pastureWorldPoint, pet.goal, this.pastureRoot.worldMatrix);
+            this.pasture.inverseTransformPoint(pet.goal, this.pastureWorldPoint);
+        } else {
+            pet.goal.add3f(-9.77, 0, 4.84);
+        }
         pet.pause = .5 + Math.random() * 1.4;
     }
 
@@ -243,9 +254,13 @@ export class BZCW_AnimalWorld {
             this.revealed = true;
             this.flight?.hideFood();
             if (this.marker) this.marker.active = false;
+            this.startRevealEffect(pet);
         }
         const distance = Math.max(.85, pet.dimensions.length() * 1.55);
-        position.set(this.delta).add3f(-.77 * distance, pet.dimensions.y * .65 + distance * .18, -.64 * distance);
+        const revealTime = time - APPROACH_SECONDS;
+        this.updateRevealEffect(pet, revealTime);
+        const rise = 1 - (1 - Math.min(1, revealTime / .66)) ** 3;
+        position.set(this.delta).add3f(-.77 * distance, pet.dimensions.y * .65 + distance * (.23 + .25 * rise), -.64 * distance);
         lookAt.set(this.delta).add3f(0, pet.dimensions.y * .48, 0);
         // Leave room on the left for the result panel.
         const slide = Math.min(1, Math.max(0, (time - APPROACH_SECONDS - .2) / (CAPTURE_SECONDS - APPROACH_SECONDS - .2)));
@@ -253,9 +268,47 @@ export class BZCW_AnimalWorld {
         lookAt.add3f((lookAt.z - position.z) * horizontalOffset, 0, (position.x - lookAt.x) * horizontalOffset);
     }
 
+    private startRevealEffect(pet: Pet) {
+        const glow = this.revealFx = new Node('BZCW_RevealGlints');
+        pet.node.addChild(glow);
+        this.revealMesh ??= utils.createMesh(primitives.box({ width: 1, height: 1, length: 1 }));
+        if (!this.revealMaterial) {
+            this.revealMaterial = new Material();
+            this.revealMaterial.initialize({ effectName: 'builtin-unlit', technique: 3 });
+        }
+        for (let i = 0; i < 8; ++i) {
+            const streak = new Node('GoldGlint');
+            glow.addChild(streak);
+            const renderer = streak.addComponent(MeshRenderer);
+            renderer.mesh = this.revealMesh;
+            renderer.setSharedMaterial(this.revealMaterial, 0);
+        }
+    }
+
+    private updateRevealEffect(pet: Pet, seconds: number) {
+        const glow = this.revealFx;
+        if (!glow || !this.revealMaterial) return;
+        const progress = Math.min(1, seconds / .65);
+        glow.active = progress < 1;
+        if (!glow.active) return;
+        const body = Math.max(.45, pet.dimensions.length());
+        const opacity = Math.min(1, progress * 9) * (1 - progress) ** 1.6;
+        this.revealColor.a = Math.round(255 * opacity);
+        this.revealMaterial.setProperty('mainColor', this.revealColor);
+        glow.children.forEach((streak, i) => {
+            const angle = i * Math.PI / 4 + .28;
+            const radius = body * (.27 + .39 * progress);
+            streak.setPosition(Math.cos(angle) * radius, body * (.19 + .58 * progress), Math.sin(angle) * radius);
+            streak.setRotationFromEuler(23, -angle * 180 / Math.PI, 15);
+            const width = .025 * body * (1 - .65 * progress);
+            streak.setScale(width, (i % 2 ? .12 : .2) * body * (1 - progress * .4), width);
+        });
+    }
+
     endCapture(hideFood = true) {
         this.catching?.node.destroy();
         this.catching = null;
+        this.revealFx = null;
         this.marker?.destroy();
         this.marker = null;
         if (this.flight) {
@@ -277,5 +330,7 @@ export class BZCW_AnimalWorld {
         this.rainbowTexture?.destroy();
         this.ringMesh?.destroy();
         this.ringMaterial?.destroy();
+        this.revealMesh?.destroy();
+        this.revealMaterial?.destroy();
     }
 }

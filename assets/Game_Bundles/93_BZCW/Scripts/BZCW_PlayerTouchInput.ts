@@ -63,10 +63,10 @@ export class BZCW_PlayerTouchInput extends Component {
         if (!this.player || !this.camera || !this.moveArea || !this.joystickRoot) return;
         const point = e.getLocation();
         if (this.node.getChildByName('GardenModalShade')?.activeInHierarchy) return;
-        const gardenButtons = this.node.getChildByName('GardenHUD')?.getComponentsInChildren(Button) ?? [];
-        const gardenPanelButtons = this.node.getChildByName('GardenPanels')?.getComponentsInChildren(Button) ?? [];
+        const hudButtons = ['GardenHUD', 'GardenPanels', 'Training', 'BZCW_PastureSignUI'].flatMap(name =>
+            this.node.getChildByName(name)?.getComponentsInChildren(Button) ?? []);
         // Buttons keep their own touch: their presses must never start a camera drag.
-        if ([...this.buttons, ...gardenButtons, ...gardenPanelButtons].some(b => b.enabledInHierarchy && this.contains(b.node, point))) return;
+        if ([...this.buttons, ...hudButtons].some(b => b.enabledInHierarchy && this.contains(b.node, point))) return;
         if (this.contains(this.moveArea, point)) {
             if (this.moveId !== -1) return;
             this.moveId = e.getID();
